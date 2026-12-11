@@ -2,6 +2,8 @@
 
 Tohid Atashbar. Version v1.0, 11 December 2026. Not yet peer reviewed.
 
+Archived on Zenodo: https://doi.org/10.5281/zenodo.25102385 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.25102386 .
+
 ## What this is
 
 A paper (`paper/clocks.pdf`, with its LaTeX source `paper/clocks.tex`) and the programs that check its payoff
