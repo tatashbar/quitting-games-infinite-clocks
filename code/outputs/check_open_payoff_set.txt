@@ -1,0 +1,142 @@
+$ python3 check_open_payoff_set.py
+{
+  "arithmetic_bounds": {
+    "max_cyclic_odds_ratio": "23/17",
+    "negative_quadratic_drift_coefficient": "28/85",
+    "normalized_boxes": {
+      "favorable_singleton": [
+        "501/500",
+        "519/500"
+      ],
+      "harmful_singleton": [
+        "-499/500",
+        "-481/500"
+      ],
+      "never": [
+        "-509/500",
+        "-491/500"
+      ],
+      "own_pair": [
+        "4/125",
+        "17/250"
+      ],
+      "own_triple": [
+        "4/125",
+        "17/250"
+      ],
+      "passive_pair": [
+        "491/500",
+        "509/500"
+      ]
+    },
+    "normalized_entry_radius": "9/500",
+    "normalized_singleton_column_sum_lower": "1/250",
+    "raw_sup_radius": "9/1000",
+    "unused_bound_favorable_upper": "247/250",
+    "unused_bound_harmful_upper": "-253/250",
+    "unused_bound_ratio": "253/247",
+    "unused_bound_ratio_cubed": "16194277/15069223"
+  },
+  "chronological_emitter_order": [
+    0,
+    2,
+    1
+  ],
+  "rational_center_controls": [
+    {
+      "coarse_hazard": "2/51",
+      "exact_max_over_all_phases_and_stops": "1/510",
+      "joint_terminal": "0",
+      "max_subhazard": "2/51",
+      "min_subhazard": "2/51",
+      "neutral_exact_phase_values": [
+        [
+          "0",
+          "0",
+          "1/25"
+        ],
+        [
+          "0",
+          "1/25",
+          "0"
+        ],
+        [
+          "1/25",
+          "0",
+          "0"
+        ]
+      ],
+      "peak_phase_and_player_zero_based": [
+        0,
+        0
+      ],
+      "period": 3,
+      "regret_bound": "1/510",
+      "subdivision_length": 1
+    },
+    {
+      "coarse_hazard": "2/51",
+      "exact_max_over_all_phases_and_stops": "1/4080",
+      "joint_terminal": "0",
+      "max_subhazard": "1/197",
+      "min_subhazard": "1/204",
+      "neutral_exact_phase_values": [
+        [
+          "0",
+          "0",
+          "1/25"
+        ],
+        [
+          "0",
+          "1/25",
+          "0"
+        ],
+        [
+          "1/25",
+          "0",
+          "0"
+        ]
+      ],
+      "peak_phase_and_player_zero_based": [
+        0,
+        0
+      ],
+      "period": 24,
+      "regret_bound": "1/3940",
+      "subdivision_length": 8
+    },
+    {
+      "coarse_hazard": "2/51",
+      "exact_max_over_all_phases_and_stops": "1/65280",
+      "joint_terminal": "0",
+      "max_subhazard": "1/3137",
+      "min_subhazard": "1/3264",
+      "neutral_exact_phase_values": [
+        [
+          "0",
+          "0",
+          "1/25"
+        ],
+        [
+          "0",
+          "1/25",
+          "0"
+        ],
+        [
+          "1/25",
+          "0",
+          "0"
+        ]
+      ],
+      "peak_phase_and_player_zero_based": [
+        0,
+        0
+      ],
+      "period": 384,
+      "regret_bound": "1/62740",
+      "subdivision_length": 128
+    }
+  ],
+  "scope": "exact constants, telescoping subdivisions and explicit payoff/stop controls; global drift-to-nonexistence is mathematical, not a computational claim",
+  "status": "PASS"
+}

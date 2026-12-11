@@ -1,0 +1,138 @@
+$ python3 check_critical_game.py
+{
+  "identities": {
+    "exact_checks": [
+      "payoff table and sign convention",
+      "action numerators",
+      "three pair differences",
+      "zero-sum centering and matrix norms",
+      "scalar gap and derivative",
+      "positive and negative uniform margins"
+    ],
+    "negative_supremum_margin_at_b_1_over_4": "3/16",
+    "odds_upper": "49/50",
+    "scalar_cleared_gap": "z^2*((1-4*a)+(2-2*a)*z+z^2)",
+    "unused_center_error_bound": "784/1875"
+  },
+  "nonstationary": [
+    {
+      "a": "1/10",
+      "asymptotic_inverse_square_increment": null,
+      "asymptotic_odds_constant_for_1_over_t": "1/3",
+      "leading_decrement_coefficient": "3",
+      "leading_decrement_degree": 2,
+      "odds_brackets": {
+        "0": [
+          "1/20",
+          "1/20"
+        ],
+        "1": [
+          "402156114509873708620131445/9903520314283042199192993792",
+          "51475982657263834703376824961/1267650600228229401496703205376"
+        ],
+        "32": [
+          "9694873437030255798559204791/1267650600228229401496703205376",
+          "9694873437030255798559204805/1267650600228229401496703205376"
+        ],
+        "64": [
+          "2740413394525857702187137237/633825300114114700748351602688",
+          "2740413394525857702187137249/633825300114114700748351602688"
+        ],
+        "8": [
+          "24673429229837555463858518561/1267650600228229401496703205376",
+          "24673429229837555463858518565/1267650600228229401496703205376"
+        ]
+      },
+      "tiny_probe_ratio_bracket": [
+        "14507110560731011659765625/4835703278458516698824704",
+        "58028442242924199226953125/19342813113834066795298816"
+      ]
+    },
+    {
+      "a": "1/4",
+      "asymptotic_inverse_square_increment": "6",
+      "asymptotic_odds_constant_for_1_over_t": null,
+      "leading_decrement_coefficient": "3",
+      "leading_decrement_degree": 3,
+      "odds_brackets": {
+        "0": [
+          "1/8",
+          "1/8"
+        ],
+        "1": [
+          "148268368987971541175552789811/1267650600228229401496703205376",
+          "37067092246992885293888197453/316912650057057350374175801344"
+        ],
+        "32": [
+          "9018986453763447393471890821/158456325028528675187087900672",
+          "36075945815053789573887563293/633825300114114700748351602688"
+        ],
+        "64": [
+          "55049739329529186640827592855/1267650600228229401496703205376",
+          "27524869664764593320413796443/633825300114114700748351602688"
+        ],
+        "8": [
+          "110647389061914372963022471147/1267650600228229401496703205376",
+          "6915461816369648310188904447/79228162514264337593543950336"
+        ]
+      },
+      "tiny_probe_ratio_bracket": [
+        "14167096585235595703125/4722366482869645213696",
+        "226673604968414306640625/75557863725914323419136"
+      ]
+    }
+  ],
+  "scope": "payoff and polynomial identities plus exact selected arithmetic controls, not a computer proof of universal nonexistence",
+  "stationary": {
+    "a": "9/20",
+    "joint_terminal": "7/19",
+    "odds": "1/2",
+    "quit_probability": "1/3",
+    "value_each": "1/5"
+  },
+  "status": "PASS",
+  "zero_joint_approximation": [
+    {
+      "analytic_bound": "1/50",
+      "delta": "1/100",
+      "joins": "neutral",
+      "joint_terminal": "0",
+      "max_all_phase_regret": "199/29701"
+    },
+    {
+      "analytic_bound": "1/50",
+      "delta": "1/100",
+      "joins": "negative ordered unequal",
+      "joint_terminal": "0",
+      "max_all_phase_regret": "209099/35641200"
+    },
+    {
+      "analytic_bound": "9/400",
+      "delta": "1/100",
+      "joins": "positive critical",
+      "joint_terminal": "0",
+      "max_all_phase_regret": "109301/11880400"
+    },
+    {
+      "analytic_bound": "1/5000",
+      "delta": "1/10000",
+      "joins": "neutral",
+      "joint_terminal": "0",
+      "max_all_phase_regret": "19999/299970001"
+    },
+    {
+      "analytic_bound": "1/5000",
+      "delta": "1/10000",
+      "joins": "negative ordered unequal",
+      "joint_terminal": "0",
+      "max_all_phase_regret": "2099909999/35996400120000"
+    },
+    {
+      "analytic_bound": "9/40000",
+      "delta": "1/10000",
+      "joins": "positive critical",
+      "joint_terminal": "0",
+      "max_all_phase_regret": "1099930001/11998800040000"
+    }
+  ]
+}

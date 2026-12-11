@@ -1,0 +1,100 @@
+$ python3 check_clocks_independently.py
+== A: stage identities (grid proofs)
+  stage formulas Q_i, X_i checked at 768 grid points (degree <= 1 in a, z_j, z_k)
+  neutral identity sum p_i C_i = 3 p1 p2 p3 checked on 4^3 grid
+  negative-case pair identities checked, 243 points per orientation x 3
+== B: constants of Lemma 6.3 and the negative margin
+  r(1/4)=5/3, bound g(1/4)=49/50, g increasing on a grid of 1000 points; (1+49/75)^2 < 3
+  sampled triples with all X_i >= 0: 928 ; largest max(z)/g(a) = 0.4407415462230611
+  (1-b) - (2b+b^2) = 3/16 at b = 1/4, and it decreases in b
+== C: odds recursion, closed-form root with integer enclosures, K = 224 bits
+  a = 1/10: t = 64 enclosure [4.323609982170908e-03, 4.323609982170908e-03] meets the enclosure of check_critical_game.py
+  a = 1/10 (limit of t*z_t: 2a/(1-4a) = 1/3):
+    t=64: t*z_t*(1-4a)/(2a) in [0.830133, 0.830133]
+    t=1000: t*z_t*(1-4a)/(2a) in [0.980421, 0.980421]
+    t=10000: t*z_t*(1-4a)/(2a) in [0.997400, 0.997400]
+    t=100000: t*z_t*(1-4a)/(2a) in [0.999678, 0.999678]
+    t=1000000: t*z_t*(1-4a)/(2a) in [0.999962, 0.999962]
+    mean increment of 1/z_t over [100000,1000000] in [3.000020, 3.000020], claimed limit (1-4a)/(2a) = 3
+    enclosure width at t = 1000000: 1.236e-62
+  a = 1/8 (limit of t*z_t: 2a/(1-4a) = 1/2):
+    t=64: t*z_t*(1-4a)/(2a) in [0.797200, 0.797200]
+    t=1000: t*z_t*(1-4a)/(2a) in [0.974858, 0.974858]
+    t=10000: t*z_t*(1-4a)/(2a) in [0.996578, 0.996578]
+    t=100000: t*z_t*(1-4a)/(2a) in [0.999571, 0.999571]
+    t=1000000: t*z_t*(1-4a)/(2a) in [0.999948, 0.999948]
+    mean increment of 1/z_t over [100000,1000000] in [2.000019, 2.000019], claimed limit (1-4a)/(2a) = 2
+    enclosure width at t = 1000000: 1.236e-62
+  a = 1/5 (limit of t*z_t: 2a/(1-4a) = 2):
+    t=64: t*z_t*(1-4a)/(2a) in [0.574813, 0.574813]
+    t=1000: t*z_t*(1-4a)/(2a) in [0.914881, 0.914881]
+    t=10000: t*z_t*(1-4a)/(2a) in [0.986235, 0.986235]
+    t=100000: t*z_t*(1-4a)/(2a) in [0.998127, 0.998127]
+    t=1000000: t*z_t*(1-4a)/(2a) in [0.999764, 0.999764]
+    mean increment of 1/z_t over [100000,1000000] in [0.500027, 0.500027], claimed limit (1-4a)/(2a) = 1/2
+    enclosure width at t = 1000000: 1.238e-62
+  a = 6/25 (limit of t*z_t: 2a/(1-4a) = 12):
+    t=64: t*z_t*(1-4a)/(2a) in [0.189626, 0.189626]
+    t=1000: t*z_t*(1-4a)/(2a) in [0.563755, 0.563755]
+    t=10000: t*z_t*(1-4a)/(2a) in [0.863073, 0.863073]
+    t=100000: t*z_t*(1-4a)/(2a) in [0.974474, 0.974474]
+    t=1000000: t*z_t*(1-4a)/(2a) in [0.996299, 0.996299]
+    mean increment of 1/z_t over [100000,1000000] in [0.083435, 0.083435], claimed limit (1-4a)/(2a) = 1/12
+    enclosure width at t = 1000000: 1.240e-62
+  a = 1/4: t = 64 enclosure [4.342658719967313e-02, 4.342658719967313e-02] meets the enclosure of check_critical_game.py
+  a = 1/4 (claimed z_t ~ (6t)^(-1/2)):
+    t=64: 6t*z_t^2 in [0.724173, 0.724173]
+    t=1000: 6t*z_t^2 in [0.929673, 0.929673]
+    t=10000: 6t*z_t^2 in [0.978026, 0.978026]
+    t=100000: 6t*z_t^2 in [0.993091, 0.993091]
+    t=1000000: 6t*z_t^2 in [0.997820, 0.997820]
+    mean increment of 1/z_t^2 over [100000,1000000] in [6.009927, 6.009927], claimed limit 6
+    enclosure width at t = 1000000: 1.484e-62
+  next odds lies in (0, z0) for sample z0 in (0, 2a) including 2a - 10^-6 (a = 1/10, 1/4)
+  for a <= 1/4 the gap polynomial z^2 + (2-2a)z + (1-4a) has positive coefficients: no fixed point
+== D: stationary exact equilibria for a > 1/4
+  z = 1/10: a = 121/420, value 1/21, Quit and Wait both exact
+  z = 1/2: a = 9/20, value 1/5, Quit and Wait both exact
+  z = 1: a = 2/3, value 1/3, Quit and Wait both exact
+  z = 3: a = 8/5, value 3/5, Quit and Wait both exact
+  z = 10: a = 121/24, value 5/6, Quit and Wait both exact
+== E: three-phase approximation in the critical game
+  order (0, 1, 2) delta 1/100 neutral: max regret 199/29701 ~ 6.700e-03  (= check_critical_game.py)
+  order (0, 1, 2) delta 1/100 negative ordered unequal: max regret 209099/35641200 ~ 5.867e-03  (= check_critical_game.py)
+  order (0, 1, 2) delta 1/100 positive critical a=1/4: max regret 109301/11880400 ~ 9.200e-03  (= check_critical_game.py)
+  order (0, 1, 2) delta 1/100 positive a=1/10: max regret 228701/29701000 ~ 7.700e-03
+  order (0, 1, 2) delta 1/100 stationary side a=9/20: max regret 665309/59402000 ~ 1.120e-02
+  order (0, 1, 2) delta 1/10000 neutral: max regret 19999/299970001 ~ 6.667e-05  (= check_critical_game.py)
+  order (0, 1, 2) delta 1/10000 negative ordered unequal: max regret 2099909999/35996400120000 ~ 5.834e-05  (= check_critical_game.py)
+  order (0, 1, 2) delta 1/10000 positive critical a=1/4: max regret 1099930001/11998800040000 ~ 9.167e-05  (= check_critical_game.py)
+  order (0, 1, 2) delta 1/10000 positive a=1/10: max regret 2299870001/29997000100000 ~ 7.667e-05
+  order (0, 1, 2) delta 1/10000 stationary side a=9/20: max regret 6699530009/59994000200000 ~ 1.117e-04
+  order (0, 1, 2) delta 1/1000000 neutral: max regret 1999999/2999997000001 ~ 6.667e-07
+  order (0, 1, 2) delta 1/1000000 negative ordered unequal: max regret 20999990999999/35999964000012000000 ~ 5.833e-07
+  order (0, 1, 2) delta 1/1000000 positive critical a=1/4: max regret 10999993000001/11999988000004000000 ~ 9.167e-07
+  order (0, 1, 2) delta 1/1000000 positive a=1/10: max regret 22999987000001/29999970000010000000 ~ 7.667e-07
+  order (0, 1, 2) delta 1/1000000 stationary side a=9/20: max regret 66999953000009/59999940000020000000 ~ 1.117e-06
+  order (0, 2, 1) delta 1/100 neutral: max regret 100/29701 ~ 3.367e-03
+  order (0, 2, 1) delta 1/100 negative ordered unequal: max regret 99/29701 ~ 3.333e-03
+  order (0, 2, 1) delta 1/100 positive critical a=1/4: max regret 69701/11880400 ~ 5.867e-03
+  order (0, 2, 1) delta 1/100 positive a=1/10: max regret 129701/29701000 ~ 4.367e-03
+  order (0, 2, 1) delta 1/100 stationary side a=9/20: max regret 467309/59402000 ~ 7.867e-03
+  order (0, 2, 1) delta 1/10000 neutral: max regret 10000/299970001 ~ 3.334e-05
+  order (0, 2, 1) delta 1/10000 negative ordered unequal: max regret 9999/299970001 ~ 3.333e-05
+  order (0, 2, 1) delta 1/10000 positive critical a=1/4: max regret 699970001/11998800040000 ~ 5.834e-05
+  order (0, 2, 1) delta 1/10000 positive a=1/10: max regret 1299970001/29997000100000 ~ 4.334e-05
+  order (0, 2, 1) delta 1/10000 stationary side a=9/20: max regret 4699730009/59994000200000 ~ 7.834e-05
+  order (0, 2, 1) delta 1/1000000 neutral: max regret 1000000/2999997000001 ~ 3.333e-07
+  order (0, 2, 1) delta 1/1000000 negative ordered unequal: max regret 999999/2999997000001 ~ 3.333e-07
+  order (0, 2, 1) delta 1/1000000 positive critical a=1/4: max regret 6999997000001/11999988000004000000 ~ 5.833e-07
+  order (0, 2, 1) delta 1/1000000 positive a=1/10: max regret 12999997000001/29999970000010000000 ~ 4.333e-07
+  order (0, 2, 1) delta 1/1000000 stationary side a=9/20: max regret 46999973000009/59999940000020000000 ~ 7.833e-07
+== F: open set of Section 8
+  60 random tables in the closed raw cube of radius 9/1000 (10 at corners), 3 subdivisions each:
+  hypotheses strict, prod f > prod d, unique u > 1, zero actor values, regret <= delta * max a_ij;
+  largest regret / (delta max a_ij) = 1 ~ 1.0000
+  center L = 1: max all-phase regret 1/510 (check_open_payoff_set.py: 1/510), bound 1/[10(49L+2)] = 1/510
+  center L = 8: max all-phase regret 1/4080 (check_open_payoff_set.py: 1/4080), bound 1/[10(49L+2)] = 1/3940
+  center L = 128: max all-phase regret 1/65280 (check_open_payoff_set.py: 1/65280), bound 1/[10(49L+2)] = 1/62740
+  drift inequality sum(X_i - Q_i) <= -cH - (28/85) sum z_i z_j holds on 985 sampled feasible points
+PASS: all exact checks of parts A to F hold.

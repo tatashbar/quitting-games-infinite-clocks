@@ -1,0 +1,1130 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage[hidelinks,hyperfootnotes=false,pdftitle={Exact Equilibrium and Infinite Clocks in Three-Player Quitting Games},pdfauthor={Tohid Atashbar}]{hyperref}
+\usepackage{etoolbox}
+\DeclareTextCommandDefault{\textasteriskcentered}{\ensuremath{*}}
+\DeclareTextCommandDefault{\textbullet}{\ensuremath{\bullet}}
+\DeclareTextCommandDefault{\textsection}{\ensuremath{\mathsection}}
+\renewcommand{\baselinestretch}{1.213}
+\AtBeginEnvironment{table}{\renewcommand{\baselinestretch}{1}\selectfont}
+\makeatletter
+\renewcommand\@biblabel[1]{}
+\renewenvironment{thebibliography}[1]{\section*{References}%
+  \list{}{\usecounter{enumiv}\setlength{\labelwidth}{0pt}\setlength{\labelsep}{0pt}\setlength{\leftmargin}{1.5em}%
+  \setlength{\itemindent}{-1.5em}\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}}%
+  \sloppy\clubpenalty4000\widowpenalty4000\sfcode`\.=\@m}{\endlist}
+\makeatother
+\setlength{\tabcolsep}{4.5pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{6pt}
+\setlength{\emergencystretch}{3em}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_}\makeatother
+\urlstyle{tt}
+\renewcommand{\labelitemi}{$\bullet$}
+
+\newtheorem{mainthm}{Theorem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Reg}{\operatorname{Reg}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\Lam}{\Lambda}
+
+\title{Exact Equilibrium and Infinite Clocks in Three-Player Quitting Games\thanks{This paper is Part~10 of a series on undiscounted quitting games. Part~1: \emph{A Finite Certificate for Exact-Equilibrium Nonexistence in Cyclic Quitting Games}, \href{https://doi.org/10.5281/zenodo.25037246}{doi:10.5281/zenodo.25037246}. Part~2: \emph{Logarithmic-Period Approximation in Tournament Quitting Games}, \href{https://doi.org/10.5281/zenodo.25039623}{doi:10.5281/zenodo.25039623}. Part~3: \emph{Game 201/2: Exact Nonexistence and the Unattained Zero-Regret Infimum}, \href{https://doi.org/10.5281/zenodo.25059070}{doi:10.5281/zenodo.25059070}. Part~4: \emph{Robust Nonattainment of Nash Equilibrium in a Four-Player Quitting Game}, \href{https://doi.org/10.5281/zenodo.25067942}{doi:10.5281/zenodo.25067942}. Part~5: \emph{Exact Nonexistence and Logarithmic Periods in Forked Quitting Games}, \href{https://doi.org/10.5281/zenodo.25072200}{doi:10.5281/zenodo.25072200}. Part~6: \emph{Public-State Complexity of Targeted Equilibria in Quitting Games}, \href{https://doi.org/10.5281/zenodo.25077892}{doi:10.5281/zenodo.25077892}. Part~7: \emph{Private Memory Tradeoffs in Quitting Games}, \href{https://doi.org/10.5281/zenodo.25078036}{doi:10.5281/zenodo.25078036}. Part~8: \emph{The Rank Boundary for Periodic Equilibrium in Quitting Games}, \href{https://doi.org/10.5281/zenodo.25080276}{doi:10.5281/zenodo.25080276}. Part~9: \emph{Joint Quitting in Approximate Equilibria of Quitting Games}, \href{https://doi.org/10.5281/zenodo.25080673}{doi:10.5281/zenodo.25080673}. Further parts are in preparation. Each part can be read on its own. The current list of parts, with a link to the repository of each (paper, programs and saved outputs), is at \url{https://github.com/tatashbar/tatashbar/blob/main/REPOSITORIES.md} (section Quitting games).}}
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version v1.0, 11 December 2026}
+
+\makeatletter
+\renewcommand{\@fnsymbol}[1]{\ensuremath{\ifcase#1\or *\or \dagger\or \ddagger\else\@ctrerr\fi}}
+\makeatother
+\begin{document}
+\lefthyphenmin=2 \righthyphenmin=3
+\maketitle
+
+\begin{abstract}
+\noindent
+In an undiscounted quitting game the play ends at the first date at which some player quits. We study a three-player game with cyclic solo quits, as in rock--paper--scissors: a player who quits alone receives $0$, and gives $1$ to one opponent and $-1$ to the other; when two players quit, the third receives $1$; when all quit, all receive $0$; perpetual continuation pays $-1$. Only the payoffs of the two quitters of a pair vary. Strategies are independent and may use an exogenous public signal with countably many values. If these pair payoffs are all $0$, or all lie in $[-1/4,0)$, there is no exact Nash equilibrium. If they all equal $a$ with $0<a\le1/4$, exact equilibria exist, and in each of them the three players quit with equal probabilities at every reached public history. Without a public signal the exact equilibria are, after deleting the dates at which nobody may quit, exactly the solutions of a one-step recursion for the common odds, which decrease strictly, like $2a/[(1-4a)n]$ for $a<1/4$ and like $(6n)^{-1/2}$ for $a=1/4$. No such equilibrium is periodic after finitely many dates, and no exact equilibrium is generated by a finite time-homogeneous public Markov chain together with finitely many time-homogeneous private modes. For $a>1/4$ a stationary exact equilibrium exists. On a set of payoff tables with nonempty interior, whose closure contains the tables with $0<a<1/10$, there is no exact equilibrium. In all these games, periodic profiles with one possible quitter per date have arbitrarily small regret from every date.
+\end{abstract}
+
+\noindent\textbf{Keywords:} quitting games; stochastic games; absorbing games; Nash equilibrium; exact equilibrium; public signals; nonperiodic equilibrium; finite-state implementation; approximate equilibrium.
+
+\noindent\textbf{JEL codes:} C73, C72.
+
+\section{Introduction}\label{sec:intro}
+
+In a quitting game each of finitely many players chooses at every date to continue or to quit. The game ends at the first date at which somebody quits, with payoffs that depend on the set of players who quit at that date; if nobody ever quits, the players receive a fixed vector. There is no discounting. Exact Nash equilibria need not exist: \hyperlink{cite.ftv1997}{Flesch et~al.} (\hyperlink{cite.ftv1997}{1997}) give a three-player game without stationary approximate equilibria, \hyperlink{cite.solan2001}{Solan} (\hyperlink{cite.solan2001}{2001}) perturbs it into games without exact equilibrium, and Part~1 of this series (\hyperlink{cite.atashbar2026a}{Atashbar}, \hyperlink{cite.atashbar2026a}{2026a}) gives finite tests for the absence of exact equilibrium in three-player cyclic games. Approximate equilibria, on the other hand, exist in every three-player absorbing game (\hyperlink{cite.solan1999}{Solan}, \hyperlink{cite.solan1999}{1999}). This paper studies a three-player game in which a single parameter decides between these possibilities, and asks how complex an exact equilibrium must be when one exists.
+
+\paragraph{The game.} The players are $0,1,2$, with indices modulo three. A player who quits alone receives $0$; the next player in the cycle, $i+1$, gives $1$ to player $i$ when it quits alone, and the previous player, $i-1$, gives $-1$ to player $i$. When exactly two players $i,j$ quit, the third receives $1$, player $i$ receives $r_{ij}$ and player $j$ receives $r_{ji}$; when all three quit, all receive $0$; if nobody ever quits, all receive $-1$. Only the six numbers $r_{ij}$ vary. The solo quits form a rock--paper--scissors cycle: the two opponents of a quitter receive $1$ and $-1$, so that every column of the matrix of solo-quit payoffs sums to zero. The players randomize independently. They may also observe an exogenous public signal with countably many values, whose law is arbitrary and does not depend on play; there are no correlated private recommendations.
+
+\paragraph{The results.} Theorem~\ref{thm:main} has four parts.
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,itemsep=1pt,topsep=3pt]
+\item If all $r_{ij}=0$, or all $r_{ij}\in[-1/4,0)$, there is no exact equilibrium, with or without a public signal. The proof gives the same for all $r_{ij}\in(-(\sqrt{13}-3)/2,0)$ (Remark~\ref{rem:sharpb}).
+\item If all $r_{ij}=a$ with $0<a\le1/4$, exact equilibria exist. In every exact equilibrium, with or without a public signal, at every reached public history at which somebody may quit, all three players quit with the same probability, which lies in $(0,1)$. Without a public signal, the exact equilibria are, after deleting the dates at which nobody may quit, exactly the profiles whose common odds $z_n=p_n/(1-p_n)$ at the $n$-th remaining date satisfy $z_0\in(0,2a)$ and
+\[
+ F(z_{n+1})=R(z_n),\qquad F(z)=\frac{2az}{(1+z)^2},\qquad R(z)=2az-z^2,
+\]
+with $z_{n+1}\in(0,2a)$. The odds decrease strictly, and $z_n\sim2a/[(1-4a)n]$ for $a<1/4$, $z_n\sim(6n)^{-1/2}$ for $a=1/4$. No ordinary exact equilibrium is periodic after finitely many dates, and no exact equilibrium is generated by a finite time-homogeneous public Markov chain together with finitely many time-homogeneous private modes.
+\item If all $r_{ij}=a>1/4$, there is a stationary exact equilibrium; on the ray $r_{ij}=a>0$ a stationary exact equilibrium exists if and only if $a>1/4$.
+\item For every choice of the $r_{ij}$ and every $\delta\in(0,1)$, the periodic profile in which the players take turns, one per date, each quitting with probability $\delta$ at its own dates, has regret at most $\delta(2+\max\{0,\max_{i\ne j}r_{ij}\})$ from every date and no joint quitting.
+\end{enumerate}
+Theorem~\ref{thm:open} concerns a set of payoff tables in which all payoffs may change. It requires that the solo-quit payoffs keep the cyclic orientation with magnitudes in $(0.95,1.05)$ and that every column of the matrix of solo-quit payoffs has a positive sum, and that the own payoffs of the quitters are small, positive in pairs and nonnegative in the triple, the payoff of the passive player of a pair is large, and perpetual continuation pays less than quitting alone. These tables have no exact equilibrium, with or without a public signal, and have periodic profiles with one possible quitter per date and arbitrarily small regret from every date. The set has nonempty interior: it contains an explicit cube of radius $0.009$ in the space of all $24$ payoffs. Its closure contains the tables of Theorem~\ref{thm:main} with $0<a<1/10$, so that the exact equilibria of Theorem~\ref{thm:main}(2) disappear when the favourable solo-quit payoffs are raised by an arbitrarily small amount.
+
+\paragraph{The mechanism.} At a date at which all three players may quit, the equilibrium conditions give the expected values at the next such date as an explicit function of the current odds (Lemma~\ref{lem:stage}). On the positive ray this function expands deviations from symmetric odds by a factor larger than one, while the payoffs of quitting depend on the odds with Lipschitz constant $a<1$; since the odds are bounded, deviations from symmetry must vanish (Proposition~\ref{prop:sym}). On the symmetric line the conditions read $\E F(z')=R(z)$, where $z'$ is the next common odds, and $F>R$ on $(0,\infty)$ when $a\le1/4$. The payoff of quitting, $F(z)\ge0$, therefore falls in expectation at every date at which somebody may quit, by an amount bounded away from zero unless $z$ is small, and the odds tend to zero. Odds tending to zero make the probability that the game is still running decay more slowly than any geometric sequence, whereas a finite time-homogeneous device that ends the game with probability one makes it decay geometrically; this excludes such devices (Proposition~\ref{prop:finite}). In the set of Theorem~\ref{thm:open} the positive column sums make the sum of the three payoffs of quitting fall in expectation by at least a fixed multiple of the sum of the odds; the odds become summable, and the game would continue forever with positive probability, which no exact equilibrium allows.
+
+\paragraph{What is added and what is not.} Several ingredients are not new; Section~\ref{sec:lit} gives the details. The optimality of an equilibrium at reached dates and the exclusion of perpetual continuation are Lemmas~1 and~2 of Part~1 for profiles without public signal, and the identity for the expected value at the next date is its equation for the odds; the argument that the only active player cannot change and that its victim's value is then negative is in Step~7 of the proof of its Theorem~1. The models of a finite exogenous public Markov signal and of finitely many private modes are those of Part~6 (\hyperlink{cite.atashbar2026f}{Atashbar}, \hyperlink{cite.atashbar2026f}{2026d}) and Part~7 (\hyperlink{cite.atashbar2026g}{Atashbar}, \hyperlink{cite.atashbar2026g}{2026e}). In a nine-player game, Part~8 (\hyperlink{cite.atashbar2026h}{Atashbar}, \hyperlink{cite.atashbar2026h}{2026f}, Theorem~2) gives an exact equilibrium that is not periodic even after finitely many dates and shows that no exact equilibrium is eventually periodic; there a public Markov signal with nine states supports an exact equilibrium. That approximate equilibria exist in our games follows from \hyperlink{cite.solan1999}{Solan} (\hyperlink{cite.solan1999}{1999}), and calendars with one possible quitter per date, without joint quitting and with small regret, are the construction of \hyperlink{cite.cowgill2026}{Cowgill} (\hyperlink{cite.cowgill2026}{2026}) and of Theorem~1 of Part~9 (\hyperlink{cite.atashbar2026i}{Atashbar}, \hyperlink{cite.atashbar2026i}{2026g}). Open sets of tables without exact equilibrium are in Part~1 for three players and in public notes of \hyperlink{cite.gershuni2026open}{Gershuni} (\hyperlink{cite.gershuni2026open}{2026b}) for four. What is added is the following: the nonexistence of exact equilibrium for the neutral and negative pair payoffs of Theorem~\ref{thm:main}(1) and on the set of Theorem~\ref{thm:open}, also with public signals; the symmetry of all exact equilibria and the description of all ordinary exact equilibria for $0<a\le1/4$, with the rates of the odds; the threshold $1/4$ for stationary exact equilibrium; the statement that for $0<a\le1/4$, where exact equilibria exist, no finite time-homogeneous public and private device generates one; and the explicit three-phase profiles with their bounds.
+
+\paragraph{Limits.} Public signals take countably many values; we do not treat signals with a continuum of values, and correlated private recommendations are excluded. Theorem~\ref{thm:main}(1) concerns tables in which all six pair payoffs are zero, or all are negative and above the bound; tables that mix zero and negative pair payoffs, and more negative payoffs, are not covered. Theorem~\ref{thm:main}(2) concerns the ray $r_{ij}=a$ only, and for $a>1/4$ only the stationary equilibrium is shown. A finite homogeneous implementation does not allow a date counter, and our results do not exclude exact equilibria that use a finite signal alphabet with hazards depending on the whole public history. The rates are proved; the programs only illustrate them. In Theorem~\ref{thm:open} the explicit cube is one example and the set is not described exactly; the regret bounds of the periodic profiles are upper bounds. Section~\ref{sec:limits} lists all limits.
+
+\paragraph{Organization.} Section~\ref{sec:lit} describes the literature and the earlier work. Section~\ref{sec:model} defines the games, the strategies and the implementations and states the results. Section~\ref{sec:live} gives the tools: hazards given the public path, values at public histories, optimality at reached histories, the exclusion of perpetual continuation and a verification lemma. Section~\ref{sec:nonpos} proves Theorem~\ref{thm:main}(1), Section~\ref{sec:ray} parts (2) and (3), Section~\ref{sec:approx} part (4), and Section~\ref{sec:open} Theorem~\ref{thm:open}. Section~\ref{sec:code} describes the programs and Section~\ref{sec:limits} lists what is not claimed.
+
+\section{Related literature and earlier work}\label{sec:lit}
+
+\paragraph{Cyclic three-player games.} \hyperlink{cite.ftv1997}{Flesch et~al.} (\hyperlink{cite.ftv1997}{1997}) give a three-player quitting game without stationary approximate equilibria, in which every equilibrium is cyclic. \hyperlink{cite.solan2001}{Solan} (\hyperlink{cite.solan2001}{2001}) perturbs it by a bonus for quitting in a pair, shows that the perturbed games have no exact equilibrium (his Theorem~2.1), and states, with a sketch of proof, that the minimal period of their periodic approximate equilibria is unbounded as the precision improves (his Theorem~2.2). Every three-player absorbing game has approximate equilibria (\hyperlink{cite.solan1999}{Solan}, \hyperlink{cite.solan1999}{1999}); in particular the infimum of the regret is zero in all games of this paper, and what we add on that side is an explicit periodic profile with three phases and no joint quitting. When all $r_{ij}\le0$, as in Theorem~\ref{thm:main}(1) and Remark~\ref{rem:sharpb}, adding $1$ to all payoffs gives every player the payoff $1$ for quitting alone and $0$ for perpetual continuation, and no quitter receives more than $1$; these are the hypotheses A.1 and A.2 of \hyperlink{cite.sv2001}{Solan and Vieille} (\hyperlink{cite.sv2001}{2001}, Theorem~1.2), which then give, for every $\varepsilon>0$, a periodic ordinary profile whose regret at every date is at most $\varepsilon$ (a cyclic subgame-perfect $\varepsilon$-equilibrium). On the ray $r_{ij}=a>0$ and on the set of Theorem~\ref{thm:open} a quitter of a pair receives more than its payoff for quitting alone, so A.2 fails after every normalization of this kind; there the periodic profiles of Theorem~\ref{thm:main}(4) and Theorem~\ref{thm:open}(2) are given directly. Part~2 (\hyperlink{cite.atashbar2026b}{Atashbar}, \hyperlink{cite.atashbar2026b}{2026b}) builds periodic profiles with small regret in tournament games, and its Remark~1, like Theorem~4 of Part~5 (\hyperlink{cite.atashbar2026e}{Atashbar}, \hyperlink{cite.atashbar2026e}{2026c}), gives exact equilibria of period three in tables without positive pair rewards on a directed triangle; in those games, as in that of \hyperlink{cite.ftv1997}{Flesch et~al.} (\hyperlink{cite.ftv1997}{1997}), the reciprocal sums $M_{ij}+M_{ji}$ of solo-quit payoffs are positive, while here they are zero, and with neutral pair payoffs Theorem~\ref{thm:main}(1) shows that there is no exact equilibrium at all. The game with $r_{ij}=0$ is also different from the boundary game of \hyperlink{cite.ftv1997}{Flesch et~al.} (\hyperlink{cite.ftv1997}{1997}) discussed in Remark~1 of Part~1, which has an exact equilibrium of period three: after normalization the favourable solo-quit payoffs are $1$ here and $2$ there.
+
+\paragraph{Part~1.} Part~1 (\hyperlink{cite.atashbar2026a}{Atashbar}, \hyperlink{cite.atashbar2026a}{2026a}) gives finite tests for the absence of exact equilibrium in three-player cyclic tables, and open sets of such tables (balls in all entries). Its tests require, after normalization, that the leader of a pair (the player harmed by the other's solo quit) receive a positive payoff, that the follower receive a negative one, and that all three quitters of the triple receive negative payoffs; its tournament theorem has similar sign conditions. In the games studied here both quitters of a pair receive payoffs of the same sign, and the triple pays the solo payoff $0$ (Theorem~\ref{thm:main}) or a nonnegative amount (Theorem~\ref{thm:open}), so neither theorem of Part~1 applies. We use its optimality at reached dates and its absorption lemma (Lemmas~1 and~2 of Part~1), in a form that allows public signals, its equation for the odds, and the argument of Step~7(b)--(c) of the proof of its Theorem~1, that the only active player cannot change and that its victim then has a negative value.
+
+\paragraph{Periodicity and finite devices.} In a nine-player game, Part~8 (\hyperlink{cite.atashbar2026h}{Atashbar}, \hyperlink{cite.atashbar2026h}{2026f}) gives an exact equilibrium that is not periodic even after finitely many dates and shows that no exact equilibrium is eventually periodic (its Theorem~2(a) and~(b)); there, a public Markov signal with nine states supports an exact equilibrium (its Theorem~2(d)). For the games $G(a)$, $0<a\le1/4$, of Theorem~\ref{thm:main} we describe all ordinary exact equilibria and show that no finite time-homogeneous public signal, even with finitely many private modes in the sense of Parts~6 and~7, generates any exact equilibrium. The mechanism is also different: in Part~8 two incommensurable clocks prevent periodicity, here the odds tend to zero. The class of Part~8 requires positive reciprocal sums $M_{ij}+M_{ji}$ and no gain from quitting in a pair, and excludes both families of this paper. Part~6 (\hyperlink{cite.atashbar2026f}{Atashbar}, \hyperlink{cite.atashbar2026f}{2026d}) counts the states of an exogenous public Markov signal needed to approach a given terminal law and payoff with vanishing joint quitting, and Part~7 (\hyperlink{cite.atashbar2026g}{Atashbar}, \hyperlink{cite.atashbar2026g}{2026e}) restricts players to private finite-state clocks, whose stopping laws are of phase type; both concern approximate play. That absorption from a finite set of transient states has a geometric tail is standard; see, for example, \hyperlink{cite.neuts1981}{Neuts} (\hyperlink{cite.neuts1981}{1981}). We prove the form we need in Lemma~\ref{lem:geom}. For the perturbed games of \hyperlink{cite.solan2001}{Solan} (\hyperlink{cite.solan2001}{2001}), a public Lean file of \hyperlink{cite.gershuni2026cycle}{Gershuni} (\hyperlink{cite.gershuni2026cycle}{2026a}) excludes exact periodic profiles of every period; in that family there is no exact equilibrium at all. \hyperlink{cite.akrs2024}{Ashkenazi-Golan et~al.} (\hyperlink{cite.akrs2024}{2024}) relate approximate equilibria to sequentially $0$-perfect absorption paths; in the arXiv version of their paper (arXiv:2012.04369, version~1, Example~5.5) they give a continuous-time equilibrium path with decreasing quitting probabilities and ask whether a game can have continuous equilibria but no periodic one. Our equilibria are exact equilibria in discrete time.
+
+\paragraph{Public signals and correlation.} With public signals, approximate equilibria exist in every quitting game (\hyperlink{cite.ss2020}{Solan and Solan}, \hyperlink{cite.ss2020}{2020}), and in multiplayer stopping games with a conditionally atomless filtration (\hyperlink{cite.sst2026}{Simon et~al.}, \hyperlink{cite.sst2026}{2026}). Our nonexistence statements concern exact equilibria and allow arbitrary exogenous public signals with countably many values, but not correlated private recommendations as in \hyperlink{cite.solanvohra2001}{Solan and Vohra} (\hyperlink{cite.solanvohra2001}{2001}).
+
+\paragraph{Earlier public notes.} The public repository elazarg/UniformEquilibrium of E.~Gershuni contains written notes and Lean files on quitting games. The Lean file \nolinkurl{UniformEquilibrium/Quitting/Cycles/PerturbedCyclicWeightNoExactCycle.lean} (first commit 61e9373, 14 August 2026; latest commit 80733b2, 16 August 2026) states that the perturbed games of \hyperlink{cite.solan2001}{Solan} (\hyperlink{cite.solan2001}{2001}) with a bonus in $(0,2]$ admit no periodic exact cycle of any period (\hyperlink{cite.gershuni2026cycle}{Gershuni}, \hyperlink{cite.gershuni2026cycle}{2026a}); it concerns a different game and periodic profiles only. Notes in the folder \nolinkurl{math/exports} of 17 and 18 November 2026 (commits de17988, 12fda96, b414fa1, 9437db5 and cead5ed) state explicit open sets of four-player tables without exact equilibrium (\hyperlink{cite.gershuni2026open}{Gershuni}, \hyperlink{cite.gershuni2026open}{2026b}). The Lean file \nolinkurl{Research/Quitting/CyclicSymmetricStationaryGapIVT.lean} (latest commit 22f6ed1, 22 September 2026) states that a change of sign of a common stationary gap along a symmetric family gives an exact stationary equilibrium (\hyperlink{cite.gershuni2026ivt}{Gershuni}, \hyperlink{cite.gershuni2026ivt}{2026c}), a general tool of the kind behind Theorem~\ref{thm:main}(3), which we prove by a direct computation. The note \nolinkurl{math/notes/CODEX_SPINOZA__GROWING_PERIOD_HAZARD_CLOCK_AND_REPLICATOR_BOUNDARY.md} (commit 61bf457, 2 October 2026) studies a rock--paper--scissors circle of limiting replicator equations for a four-player table (\hyperlink{cite.gershuni2026rps}{Gershuni}, \hyperlink{cite.gershuni2026rps}{2026d}); it is a statement about a limiting flow, not about exact equilibria of a discrete game. We have not verified the proofs of these notes; our proofs do not depend on them.
+
+\paragraph{Planar singleton payoffs.} The repository bocowgill/planar-quitting-games (\hyperlink{cite.cowgill2026}{Cowgill}, \hyperlink{cite.cowgill2026}{2026}) proves, with a Lean formalization, that a quitting game has a uniform equilibrium payoff when the solo-quit payoff vectors lie in an affine plane, which includes every three-player game. In the case of a directed cycle, one player quits at each date, each edge is divided into equal steps, the regret comes only from joining the active player, and there is no joint quitting. The periodic profiles of Section~\ref{sec:open} are calendars of this kind, and Theorem~1 of Part~9 (\hyperlink{cite.atashbar2026i}{Atashbar}, \hyperlink{cite.atashbar2026i}{2026g}) gives such calendars, without joint quitting, for every signed singleton path. The periodic profiles of Section~\ref{sec:approx} have one date per phase and no subdivision.
+
+\section{Model and results}\label{sec:model}
+
+\subsection{Games}\label{sec:games}
+
+There are three players, $I=\{0,1,2\}$; indices are taken modulo three. At each date $t=0,1,2,\dots$ every player chooses to wait or to quit. If the set $D$ of players who quit at date $t$ is nonempty, the game ends and player $i$ receives $r_i(D)$; if nobody ever quits, player $i$ receives $N_i$. There is no discounting. Subtracting a constant from all payoffs of one player changes no incentive. Except in Section~\ref{sec:open}, where raw payoffs appear, we assume that every player's payoff for quitting alone is zero, $r_i(\{i\})=0$, and we write
+\[
+ M_{ij}=r_i(\{j\})\qquad(i,j\in I)
+\]
+for the payoff of player $i$ when player $j$ quits alone (the \emph{singleton matrix}; rows are recipients, columns are quitters). We write $\bar r$ for the largest absolute value of a payoff $r_i(D)$ or $N_i$.
+
+\begin{definition}[The game $G(r)$]\label{def:G}
+For six real numbers $r=(r_{ij})_{i\ne j}$, the game $G(r)$ has
+\[
+ M=\begin{pmatrix}0&1&-1\\-1&0&1\\1&-1&0\end{pmatrix},
+\]
+that is $M_{i,i+1}=1$ and $M_{i,i-1}=-1$; when exactly the two players $i,j$ quit, player $i$ receives $r_{ij}$, player $j$ receives $r_{ji}$ and the third player receives $1$; when all three quit, every player receives $0$; and $N_i=-1$ for every player.
+\end{definition}
+
+Table~\ref{tab:G} lists the payoffs. A solo quit of player $j$ gives $1$ to player $j-1$ and $-1$ to player $j+1$. We say that player $i+1$ \emph{favours} player $i$ and that player $i-1$ \emph{harms} player $i$. Every column of $M$ sums to zero, $M$ is antisymmetric, and the reciprocal sums $M_{ij}+M_{ji}$ are zero. The \emph{critical ray} consists of the games $G(r)$ with $r_{ij}=a$ for all $i\ne j$; we write $G(a)$ for them.
+
+\begin{table}[ht]
+\centering
+\caption{The payoffs of $G(r)$. The last row is the payoff when nobody ever quits.}\label{tab:G}
+\begin{tabular}{lccc}
+\toprule
+Quitting set & player $i$ & player $i+1$ & player $i-1$\\
+\midrule
+$\{i\}$ & $0$ & $-1$ & $1$\\
+$\{i,i+1\}$ & $r_{i,i+1}$ & $r_{i+1,i}$ & $1$\\
+$\{0,1,2\}$ & $0$ & $0$ & $0$\\
+nobody, ever & $-1$ & $-1$ & $-1$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Public signals, strategies and equilibrium}\label{sec:strategies}
+
+\paragraph{Public signal.} A \emph{public signal} is a random sequence $\omega=(\omega_0,\omega_1,\dots)$ with values in a countable set $\cA$ (finite or countably infinite). Its law $\mu$ on $\cA^{\N}$ is arbitrary: it need not be Markov or stationary, but it does not depend on play. The \emph{public history} at date $t$ is $h_t=(\omega_0,\dots,\omega_t)$; it is observed at date $t$ before the players act. We write $\mu(h_t)$ for the probability of the set $[h_t]$ of paths that begin with $h_t$, and $\mu(\cdot\mid h_t)$ for the conditional law given $[h_t]$ when $\mu(h_t)>0$. A history $h_s$ \emph{extends} $h_t$, $s\ge t$, if it begins with $h_t$. A profile is \emph{ordinary} if $\cA$ has a single element, that is, if there is no public signal.
+
+\paragraph{Strategies.} Each player $i$ has a private random tape $\xi_i$, uniformly distributed on $[0,1]$; the tapes $\xi_0,\xi_1,\xi_2$ and the signal $\omega$ are independent. Let $\cF^i_t$ be the $\sigma$-field generated by $\xi_i$ and $\omega_0,\dots,\omega_t$. A \emph{strategy} of player $i$ is a stopping time $T_i$ of the filtration $(\cF^i_t)_t$ with values in $\{0,1,2,\dots\}\cup\{\infty\}$: the date at which player $i$ quits if the game is still running. This is without loss of generality, because before the end of the game the only event a player observes besides the signal is that everybody has waited so far. Every rule that uses private randomization, private memory or private modes, updated with the player's own random draws and the public history, is of this form; correlated private recommendations are not. Given a profile $(T_0,T_1,T_2)$, the game ends at $T=\min_jT_j$; if $T<\infty$ the quitting set is $D=\{j:T_j=T\}$. The payoff of player $i$ is
+\[
+ u_i(T_0,T_1,T_2)=\E\bigl[r_i(D)\,;\,T<\infty\bigr]+N_i\,\Prob(T=\infty).
+\]
+A deviating player may replace its stopping time by any other stopping time of its own filtration: it may use its tape and the whole public history.
+
+\begin{definition}[Exact equilibrium]
+A profile is an \emph{exact equilibrium} if no player $i$ has a stopping time $T_i'$ of $(\cF^i_t)_t$ with $u_i(T_i',T_{-i})>u_i(T_i,T_{-i})$. We write $J$ for the probability that the game ends at a date at which two or more players quit.
+\end{definition}
+
+\paragraph{Ordinary profiles and regret.} In an ordinary profile a strategy of player $i$ is described by its \emph{quit probabilities} $p_i(t)\in[0,1]$, the probability of quitting at date $t$ given that it has not quit before (any value if it has surely quit before $t$). A date $t$ is \emph{reached} if the probability that nobody quits before $t$ is positive. At a reached date $t$ the continuation profile is again an ordinary profile; $V_i(t)$ is the expected payoff of player $i$ in it, conditional on reaching $t$, and $U_i(t)$ is the supremum of the expected payoffs of player $i$ over all its strategies against the other players' continuation profile, conditional on reaching $t$. The \emph{regret at date $t$} is $\Reg_t=\max_i\bigl(U_i(t)-V_i(t)\bigr)$, the \emph{(initial) regret} is $\Reg_0$, and the \emph{all-phase regret} is $\sup_t\Reg_t$ over reached dates $t$. An ordinary profile is an exact equilibrium if and only if $\Reg_0=0$, and it is \emph{exact at every date} if $\Reg_t=0$ at every reached date. It is \emph{periodic with period $P$} if $p_i(t+P)=p_i(t)$ for all $i$ and all $t\ge0$, \emph{periodic after finitely many dates} if this holds for all $t\ge t_*$ for some $t_*$, and \emph{stationary} if it is periodic with period one. For a periodic profile with period $P$ the all-phase regret is the largest regret at the reached dates among $0,1,\dots,P-1$.
+
+\subsection{Finite homogeneous implementations}\label{sec:fhi}
+
+\begin{definition}[Finite homogeneous implementation]\label{def:fhi}
+A \emph{finite homogeneous implementation} consists of
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt,topsep=2pt]
+\item a finite set $\Sigma$, an initial law and a transition matrix $P$ on $\Sigma$; the public signal is the Markov chain $(\sigma_t)$ with these data, so $\cA=\Sigma$ and $\omega_t=\sigma_t$;
+\item for each player $i$, a finite set $\mathcal M_i$ of private modes, for each $\sigma\in\Sigma$ an initial law $\nu_i(\cdot\mid\sigma)$ on $\mathcal M_i$, quit probabilities $\pi_i(m,\sigma)\in[0,1]$ for $m\in\mathcal M_i$, $\sigma\in\Sigma$, and transition laws $\kappa_i(\cdot\mid m,\sigma,\sigma')$ on $\mathcal M_i$.
+\end{itemize}
+Player $i$ draws its initial mode $m_0$ from $\nu_i(\cdot\mid\sigma_0)$, so that the initial mode may depend on the initial public state; at a date $t$ at which the game is running, in mode $m_t$ and public state $\sigma_t$, it quits with probability $\pi_i(m_t,\sigma_t)$; if it waits, it draws its next mode from $\kappa_i(\cdot\mid m_t,\sigma_t,\sigma_{t+1})$. All private draws are made with the player's own tape, each with a new uniform variable independent of the earlier ones. A profile is \emph{generated by} a finite homogeneous implementation if each $T_i$ is the date produced in this way.
+\end{definition}
+
+Neither the quit probabilities nor the updates depend on the date, and the sets $\Sigma$ and $\mathcal M_i$ are finite, so a counter of dates is excluded. A profile with a finite signal alphabet but hazards that depend on the whole public history is not of this form. An ordinary profile that is periodic after finitely many dates is generated by a finite homogeneous implementation, with a deterministic public chain whose states are the dates before the periodic part and the places in one period. The public chain is the model of Part~6 (\hyperlink{cite.atashbar2026f}{Atashbar}, \hyperlink{cite.atashbar2026f}{2026d}), and the private modes are the private finite-state clocks of Part~7 (\hyperlink{cite.atashbar2026g}{Atashbar}, \hyperlink{cite.atashbar2026g}{2026e}).
+
+\subsection{The results}\label{sec:results}
+
+Let
+\begin{equation}\label{eq:FR}
+ F(z)=\frac{2az}{(1+z)^2},\qquad R(z)=2az-z^2\qquad(z\ge0).
+\end{equation}
+We write $x_n\sim y_n$ if $x_n/y_n\to1$.
+
+\begin{mainthm}\label{thm:main}
+Consider the game $G(r)$ of Definition~\ref{def:G}, with or without a public signal with countably many values.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em,itemsep=2pt,topsep=3pt]
+\item If $r_{ij}=0$ for all $i\ne j$, or $r_{ij}\in[-1/4,0)$ for all $i\ne j$, then there is no exact equilibrium.
+\item Let $r_{ij}=a$ for all $i\ne j$, with $0<a\le1/4$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=1pt,topsep=1pt]
+\item In every exact equilibrium, at every reached public history at which some player quits with positive probability, the three players quit with the same probability, and this probability lies in $(0,1)$.
+\item An ordinary profile is an exact equilibrium if and only if there are dates $t_0<t_1<t_2<\cdots$ and numbers $z_0,z_1,\dots$ such that every player quits with probability $z_n/(1+z_n)$ at date $t_n$, nobody quits with positive probability at any other date, $z_0\in(0,2a)$, and, for every $n$, $z_{n+1}$ is the unique solution in $(0,2a)$ of $F(z_{n+1})=R(z_n)$. Every such profile is exact at every date. The sequence $(z_n)$ is strictly decreasing, and
+\[
+ z_n\sim\frac{2a}{(1-4a)\,n}\quad\text{if }a<\tfrac14,\qquad z_n\sim\frac{1}{\sqrt{6n}}\quad\text{if }a=\tfrac14 .
+\]
+\item No ordinary exact equilibrium is periodic after finitely many dates, and no exact equilibrium is generated by a finite homogeneous implementation.
+\end{enumerate}
+\item Let $r_{ij}=a$ for all $i\ne j$, with $a>1/4$, and let $z^*=\sqrt{a^2+2a}-(1-a)$, the unique positive solution of $(1+z)^2/(2+z)=2a$. The ordinary profile in which every player quits with probability $z^*/(1+z^*)$ at every date is an exact equilibrium, exact at every date. Consequently, for $a>0$ the game $G(a)$ has a stationary exact equilibrium if and only if $a>1/4$.
+\item For every $r$, every $\delta\in(0,1)$ and each of the two cyclic orders of the players, the ordinary profile of period three in which at each date the player of the current place in the order quits with probability $\delta$ and the other two players wait has $J=0$ and all-phase regret at most $\delta\bigl(2+\max\{0,\max_{i\ne j}r_{ij}\}\bigr)$. In particular, the infimum of the all-phase regret of ordinary periodic profiles with $J=0$ is zero.
+\end{enumerate}
+\end{mainthm}
+
+In (2)(b) the index $n$ counts the dates at which somebody may quit; the dates $t_n$ may be chosen freely, so that any finite stretches of dates at which nobody quits may be inserted. The words ``the unique solution'' are justified by Lemma~\ref{lem:root}. Part (2)(c) is a statement about exact play: by part (4), periodic profiles have arbitrarily small regret.
+
+\begin{remark}[A larger interval in part (1)]\label{rem:sharpb}
+The proof of part (1) in Section~\ref{sec:neg} gives the same conclusion when $r_{ij}\in(-b_*,0)$ for all $i\ne j$, where $b_*=(\sqrt{13}-3)/2\approx0.3028$; see Remark~\ref{rem:sharpb2}. Tables in which some pair payoffs are zero and others negative are not covered.
+\end{remark}
+
+For Theorem~\ref{thm:open} the payoffs are given in raw form: player $i$ receives $\rho_i(D)$ when exactly the players in $D$ quit and $\rho^N_i$ if nobody ever quits. There are $3\cdot8=24$ raw payoffs. The normalized payoffs are $r_i(D)=\rho_i(D)-\rho_i(\{i\})$ and $N_i=\rho^N_i-\rho_i(\{i\})$, and $M_{ij}=r_i(\{j\})$. The \emph{centre table} has raw payoffs, for every player $i$ and with $j,k$ the other two players,
+\[
+ \begin{gathered}
+ \rho_i(\{i\})=0,\qquad \rho_i(\{i+1\})=1.02,\qquad \rho_i(\{i-1\})=-0.98,\\
+ \rho_i(\{i,j\})=\rho_i(\{i,k\})=\rho_i(I)=0.05,\qquad \rho_i(\{j,k\})=1,\qquad \rho^N_i=-1 .
+ \end{gathered}
+\]
+
+\begin{mainthm}\label{thm:open}
+Consider a three-player game whose normalized payoffs satisfy, for every player $i$, with $j,k$ the other two players:
+\begin{enumerate}[label=\textup{(O\arabic*)},leftmargin=3em,itemsep=1pt,topsep=3pt]
+\item $0.95<M_{i,i+1}<1.05$ and $-1.05<M_{i,i-1}<-0.95$;
+\item every column of $M$ has a positive sum: $M_{i-1,i}+M_{i+1,i}>0$;
+\item $0<r_i(\{i,j\})<0.1$ and $0<r_i(\{i,k\})<0.1$, and $0\le r_i(I)<0.1$;
+\item $r_i(\{j,k\})>0.9$;
+\item $N_i<0$, that is, perpetual continuation pays player $i$ less than quitting alone.
+\end{enumerate}
+Then:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em,itemsep=2pt,topsep=3pt]
+\item There is no exact equilibrium, with or without a public signal with countably many values.
+\item For every $\delta\in(0,1)$ there is an ordinary periodic profile in which at every date at most one player quits with positive probability, all quit probabilities are at most $\delta$, $J=0$, and the all-phase regret is at most $\delta\max_{i\ne j}r_i(\{i,j\})<\delta/10$.
+\item The set of raw payoff tables that satisfy \textup{(O1)}--\textup{(O5)} has nonempty interior in $\R^{24}$: it contains every table whose $24$ raw payoffs differ from those of the centre table by at most $0.009$. Its closure contains every game $G(a)$ with $0<a<1/10$.
+\end{enumerate}
+\end{mainthm}
+
+By part (3) and Theorem~\ref{thm:main}(2), for $0<a<1/10$ the game $G(a)$ has exact equilibria, while tables arbitrarily close to it have none; the exact equilibria of the critical ray do not survive small changes of the solo-quit payoffs that make the column sums positive.
+
+\section{Hazards, values and optimality at public histories}\label{sec:live}
+
+In this section the game is any three-player quitting game in normalized form, and the public signal has countably many values. For $q=(q_0,q_1,q_2)\in[0,1]^3$, a set $D\subseteq I$, a player $i$ and a set $S\subseteq I\setminus\{i\}$ we write
+\[
+ P_q(D)=\prod_{k\in D}q_k\prod_{k\notin D}(1-q_k),\qquad
+ P^{-i}_q(S)=\prod_{k\in S}q_k\prod_{k\in I\setminus(S\cup\{i\})}(1-q_k),\qquad c(q)=P_q(\varnothing):
+\]
+the probability that exactly the players in $D$ quit when each player $k$ quits independently with probability $q_k$, the probability that exactly the opponents in $S$ of player $i$ quit, and the probability that nobody quits. For a tape $\xi$ and a path $\omega$ we write $T_j(\xi,\omega)$ for the value of the stopping time $T_j$ (a function of the tape $\xi_j$ and of $\omega$ only, since $T_j$ is measurable for the $\sigma$-field generated by $\xi_j$ and $\omega$), and $\lambda$ for the uniform law on $[0,1]$.
+
+\subsection{Hazards given the public path}\label{sec:hazards}
+
+\begin{definition}[Hazards]
+Let $T_j$ be a strategy of player $j$, let $h_t$ be a public history and let $\omega$ be any path in $[h_t]$. The \emph{hazard} of player $j$ at $h_t$ is
+\[
+ p_j(h_t)=\frac{\lambda\{\xi:T_j(\xi,\omega)=t\}}{\lambda\{\xi:T_j(\xi,\omega)\ge t\}}
+\]
+if the denominator is positive, and $p_j(h_t)=1$ otherwise.
+\end{definition}
+
+\begin{lemma}[Hazards]\label{lem:hazard}
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=1pt,topsep=2pt]
+\item For every strategy $T_j$, every date $t$ and every path $\omega$, the sets $\{\xi:T_j(\xi,\omega)=t\}$ and $\{\xi:T_j(\xi,\omega)\ge t\}$ depend on $\omega$ only through $h_t$ and $h_{t-1}$ respectively; hence $p_j(h_t)$ does not depend on the choice of $\omega\in[h_t]$, and
+\[
+ \lambda\{T_j(\cdot,\omega)\ge t\}=\prod_{s<t}\bigl(1-p_j(h_s)\bigr),\qquad
+ \lambda\{T_j(\cdot,\omega)=t\}=p_j(h_t)\prod_{s<t}\bigl(1-p_j(h_s)\bigr),
+\]
+where $h_s$ is the history of $\omega$ at date $s$.
+\item For every function $q$ from public histories to $[0,1]$ there is a strategy $T$ of player $j$ such that, for every path $\omega$ and date $t$, $\lambda\{T(\cdot,\omega)=t\}=q(h_t)\prod_{s<t}(1-q(h_s))$.
+\item For every profile and every path $\omega$, the dates $T_0(\xi_0,\omega)$, $T_1(\xi_1,\omega)$, $T_2(\xi_2,\omega)$ are independent when $(\xi_0,\xi_1,\xi_2)$ has the law $\lambda^3$. The expected payoff of player $i$ is $u_i=\int G_i(\omega)\,\mu(d\omega)$, where
+\[
+ G_i(\omega)=\sum_{s\ge0}\Lam_{0,s}(\omega)\,e_i(h_s)+\Lam_{0,\infty}(\omega)\,N_i
+\]
+with $e_i$ and $\Lam$ defined from the hazards in \eqref{eq:Lam} and \eqref{eq:ei} below. In particular $u_i$ depends on the profile only through the hazards of the three players.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The event $\{T_j=t\}$ belongs to $\cF^j_t$, the $\sigma$-field generated by $\xi_j$ and $(\omega_0,\dots,\omega_t)$. Since $(\omega_0,\dots,\omega_t)$ takes countably many values, every set of $\cF^j_t$ has the form $\bigcup_{h}\{(\xi,\omega):\xi\in B_h,\ \omega\in[h]\}$, the union over histories $h$ of length $t+1$, with Borel sets $B_h\subseteq[0,1]$. Its section at $\omega$ is $B_{h_t}$, which depends only on $h_t$. The event $\{T_j\ge t\}$ is the complement of $\bigcup_{s<t}\{T_j=s\}$ and belongs to $\cF^j_{t-1}$ (for $t=0$ it is everything), so its section depends only on $h_{t-1}$. The product formula holds for $t=0$. If $\lambda\{T_j\ge t\}>0$, then $\lambda\{T_j=t\}=p_j(h_t)\lambda\{T_j\ge t\}$ by definition and $\lambda\{T_j\ge t+1\}=\lambda\{T_j\ge t\}-\lambda\{T_j=t\}=(1-p_j(h_t))\lambda\{T_j\ge t\}$. If $\lambda\{T_j\ge t\}=0$, both sides of both formulas vanish at $t$ and $t+1$. Induction on $t$ gives (i).
+
+(ii) Let $\beta:[0,1]\to[0,1]^{\N}$ be a Borel map that carries $\lambda$ to the product of uniform laws (for instance, split the binary digits of $\xi$ into infinitely many disjoint subsequences), write $\beta(\xi)=(U_0,U_1,\dots)$, and let $T=\min\{t:U_t<q(h_t)\}$, with $T=\infty$ if there is no such $t$. The event $\{T=t\}=\{U_s\ge q(h_s)\ (s<t),\ U_t<q(h_t)\}$ belongs to $\cF^j_t$, and for fixed $\omega$ the $U_t$ are independent and uniform, which gives the formula.
+
+(iii) For fixed $\omega$, $T_j(\xi_j,\omega)$ is a function of $\xi_j$ alone, and the tapes are independent. Hence, given $\omega$, the game ends at date $s$ with quitting set $D\ne\varnothing$ with probability $\prod_{j\in D}\lambda\{T_j=s\}\prod_{j\notin D}\lambda\{T_j\ge s+1\}=\Lam_{0,s}(\omega)P_{p(h_s)}(D)$ by (i), and never ends with probability $\Lam_{0,\infty}(\omega)$. The formula for $u_i$ follows by Fubini's theorem on $[0,1]^3\times\cA^{\N}$ with the law $\lambda^3\otimes\mu$.
+\end{proof}
+
+By (ii) every function from public histories to $[0,1]$ is the hazard of some strategy, and by (iii) payoffs depend only on hazards. (The hazard of the strategy in (ii) equals $q(h_t)$ wherever $\prod_{s<t}(1-q(h_s))>0$; where this product vanishes, so does every term of $G_i$ in which the two functions differ, so payoffs may be computed with $q$ itself.) Hence a profile is an exact equilibrium if and only if no player can raise its payoff by replacing its hazard function with another function from public histories to $[0,1]$. From now on we describe a profile by its hazards $p_j(h_t)$. A player's hazard at a history at which it has surely quit before is irrelevant, because the factor $\prod_{s<t}(1-p_j(h_s))$ is then zero. In an ordinary profile the hazards are the quit probabilities $p_j(t)$ of Section~\ref{sec:strategies}.
+
+\subsection{Values}\label{sec:values}
+
+Fix a profile with hazards $p_j$, and write $p(h_t)=(p_0(h_t),p_1(h_t),p_2(h_t))$ and $c(h_t)=c(p(h_t))$. For a path $\omega$ with histories $h_s$ and dates $t\le s$ let
+\begin{equation}\label{eq:Lam}
+ \Lam_{t,s}(\omega)=\prod_{t\le u<s}c(h_u),\qquad \Lam_{t,\infty}(\omega)=\lim_{s\to\infty}\Lam_{t,s}(\omega),
+\end{equation}
+the limit of a nonincreasing sequence; by Lemma~\ref{lem:hazard}, given the path, $\Lam_{0,t}$ is the probability that nobody quits before $t$, and $\Lam_{t,s}$ is the probability that nobody quits at the dates $t,\dots,s-1$. Let
+\begin{equation}\label{eq:ei}
+ e_i(h_s)=\sum_{D\ne\varnothing}P_{p(h_s)}(D)\,r_i(D),\qquad
+ G_i^t(\omega)=\sum_{s\ge t}\Lam_{t,s}(\omega)\,e_i(h_s)+\Lam_{t,\infty}(\omega)\,N_i .
+\end{equation}
+Since $|e_i(h_s)|\le\bar r\,(1-c(h_s))$ and $\sum_{s\ge t}\Lam_{t,s}(1-c(h_s))=1-\Lam_{t,\infty}$, the series converges absolutely and $|G^t_i|\le\bar r$. Directly from the definitions, for every path and every $t$,
+\begin{equation}\label{eq:Grec}
+ G_i^t=e_i(h_t)+c(h_t)\,G_i^{t+1},\qquad G_i^0=\sum_{s<t}\Lam_{0,s}\,e_i(h_s)+\Lam_{0,t}\,G_i^t .
+\end{equation}
+Given the path, and that nobody has quit before $t$ (an event of probability $\Lam_{0,t}(\omega)$, assumed positive), $G_i^t$ is the expected payoff of player $i$ (the computation in the proof of Lemma~\ref{lem:hazard}(iii), started at $t$).
+
+\begin{definition}[Reached, material, idle; values]
+A public history $h_t$ is \emph{reached} if $\mu(h_t)>0$ and $\Lam_{0,t}>0$ on $[h_t]$ (this factor depends only on $h_{t-1}$). A reached history is \emph{material} if some player has a positive hazard at it, and \emph{idle} otherwise. For $\mu(h_t)>0$ the \emph{value} of player $i$ at $h_t$ is
+\[
+ V_i(h_t)=\E_\mu\bigl[G_i^t\mid h_t\bigr].
+\]
+\end{definition}
+
+If $h_t$ is reached, the probability of $[h_t]$ and of nobody having quit before $t$ is $\mu(h_t)\Lam_{0,t}>0$, and by \eqref{eq:Grec} and Lemma~\ref{lem:hazard} the expected payoff of player $i$ on this event, divided by its probability, is $V_i(h_t)$: the value is the expected payoff conditional on the public history and on the game still running.
+
+\paragraph{Stage quantities.} For a history $h_t$ with $\mu(h_t)>0$ and $p=p(h_t)$ let
+\begin{align}
+ Q_i(h_t)&=\sum_{S\subseteq I\setminus\{i\}}P^{-i}_p(S)\,r_i(S\cup\{i\}),\qquad X_i(h_t)=\E_\mu\bigl[V_i(h_{t+1})\mid h_t\bigr],\label{eq:QX}\\
+ W_i(h_t)&=\sum_{\varnothing\ne S\subseteq I\setminus\{i\}}P^{-i}_p(S)\,r_i(S)+P^{-i}_p(\varnothing)\,X_i(h_t).\label{eq:W}
+\end{align}
+$Q_i$ is the expected payoff of quitting at $h_t$; $X_i$ is the expected value at the next date; $W_i$ is the expected payoff of waiting at $h_t$ and following the strategy afterwards. Splitting $e_i$ according to the action of player $i$, $e_i=p_iQ_i+(1-p_i)\sum_{S\ne\varnothing}P^{-i}_p(S)r_i(S)$ and $c=(1-p_i)P^{-i}_p(\varnothing)$; with $\E_\mu[G_i^{t+1}\mid h_t]=X_i(h_t)$ (average over the next signal), the first identity in \eqref{eq:Grec} gives
+\begin{equation}\label{eq:VQW}
+ V_i(h_t)=e_i(h_t)+c(h_t)\,X_i(h_t)=p_i\,Q_i(h_t)+(1-p_i)\,W_i(h_t).
+\end{equation}
+At an idle history $e_i=0$, $c=1$ and $Q_i=r_i(\{i\})=0$, so $V_i=X_i$ and $Q_i=0$.
+
+\paragraph{Odds.} When $p_k<1$ we write $z_k=p_k/(1-p_k)\in[0,\infty)$ for the \emph{odds} of player $k$ and $z^S=\prod_{k\in S}z_k$. If $p_k<1$ for both opponents $k$ of $i$, then $P^{-i}_p(S)=z^S\,P^{-i}_p(\varnothing)$ and $P^{-i}_p(\varnothing)=\prod_{k\ne i}(1+z_k)^{-1}$.
+
+\subsection{Plans and optimality}\label{sec:plans}
+
+A \emph{plan} of player $i$ from a history $h_t$ is a function $q$ from the histories that extend $h_t$ to $[0,1]$. Its value $V_i^q(h_t)=\E_\mu[G_i^{t,q}\mid h_t]$ is defined as $V_i(h_t)$, with $p_i$ replaced by $q$ at every history that extends $h_t$ and the hazards of the other players unchanged. We use four plans:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=1pt,topsep=2pt]
+\item \emph{quit now}, $q(h_t)=1$, with value $Q_i(h_t)$;
+\item \emph{wait now and then follow}, $q(h_t)=0$ and $q=p_i$ at later histories, with value $W_i(h_t)$;
+\item \emph{wait now and quit at the next date}, $q(h_t)=0$ and $q(h_{t+1})=1$, with value
+\[
+ C_i(h_t)=\sum_{\varnothing\ne S\subseteq I\setminus\{i\}}P^{-i}_p(S)\,r_i(S)+P^{-i}_p(\varnothing)\,\E_\mu\bigl[Q_i(h_{t+1})\mid h_t\bigr];
+\]
+\item \emph{follow until the date $T-1$ and quit at $T$}, for a date $T>t$.
+\end{enumerate}
+The values in (a)--(c) follow from \eqref{eq:Grec}: under (b), $G^{t,q}_i=\sum_{S\ne\varnothing}P^{-i}(S)r_i(S)+P^{-i}(\varnothing)G_i^{t+1}$; under (c) the game ends at $t+1$ if it is still running, so $G^{t,q}_i=\sum_{S\ne\varnothing}P^{-i}(S)r_i(S)+P^{-i}(\varnothing)Q_i(h_{t+1})$.
+
+\begin{lemma}[Optimality at reached histories]\label{lem:opt}
+Let a profile be an exact equilibrium, let $h_t$ be reached and let $q$ be a plan of player $i$ from $h_t$. Then $V_i(h_t)\ge V_i^q(h_t)$. In particular $V_i\ge Q_i$, $V_i\ge W_i$ and $V_i\ge C_i$ at $h_t$; if $p_i(h_t)>0$ then $V_i(h_t)=Q_i(h_t)$, and if $p_i(h_t)<1$ then $V_i(h_t)=W_i(h_t)$.
+\end{lemma}
+
+\begin{proof}
+Let player $i$ use the hazard $p_i'$ equal to $q$ at the histories that extend $h_t$ and to $p_i$ elsewhere. For paths outside $[h_t]$ nothing changes. For a path in $[h_t]$, the second identity in \eqref{eq:Grec} writes $G_i^0$ through $e_i(h_s)$ and $\Lam_{0,s}$ for $s<t$, which involve only histories shorter than $h_t$ and are unchanged, and through $\Lam_{0,t}G_i^t$, where $G_i^t$ becomes $G_i^{t,q}$. By Lemma~\ref{lem:hazard}(iii) the payoff of player $i$ changes by
+\[
+ \int_{[h_t]}\Lam_{0,t}\,\bigl(G_i^{t,q}-G_i^t\bigr)\,d\mu=\Lam_{0,t}\,\mu(h_t)\,\bigl(V_i^q(h_t)-V_i(h_t)\bigr),
+\]
+because $\Lam_{0,t}$ is constant on $[h_t]$. In an exact equilibrium this is not positive, and $\Lam_{0,t}\mu(h_t)>0$. The plans (a)--(c) give the three inequalities. By \eqref{eq:VQW}, $V_i$ is the average of $Q_i$ and $W_i$ with weights $p_i$ and $1-p_i$; both are at most $V_i$, so each one with a positive weight equals $V_i$.
+\end{proof}
+
+Without a public signal, Lemma~\ref{lem:opt} is Lemma~1 of Part~1 (\hyperlink{cite.atashbar2026a}{Atashbar}, \hyperlink{cite.atashbar2026a}{2026a}). Because the signal has countably many values, a reached history has positive probability, so a deviation confined to it changes the payoff by the positive multiple $\Lam_{0,t}\mu(h_t)$ of $V_i^q(h_t)-V_i(h_t)$.
+
+\begin{lemma}[No perpetual continuation]\label{lem:fund}
+Suppose that $N_k<0$ for some player $k$, and let a profile be an exact equilibrium. Then $\E_\mu[\Lam_{t,\infty}\mid h_t]=0$ for every reached history $h_t$: given $h_t$ and that the game is running at $t$, somebody quits at some date with probability one.
+\end{lemma}
+
+\begin{proof}
+Let $h_t$ be reached and suppose $\pi:=\E_\mu[\Lam_{t,\infty}\mid h_t]>0$. For $T>t$ let player $k$ use plan (d). Its hazards before $T$ are unchanged, so by \eqref{eq:Grec}
+\[
+ G_k^{t,q}-G_k^t=\Lam_{t,T}\,\bigl(Q_k(h_T)-G_k^T\bigr).
+\]
+Since $r_k(\{k\})=0$, $Q_k(h_T)\ge-\bar r\,(1-P^{-k}_{p(h_T)}(\varnothing))\ge-\bar r\,(1-c(h_T))$, and $\Lam_{t,T}(1-c(h_T))=\Lam_{t,T}-\Lam_{t,T+1}\le\Lam_{t,T}-\Lam_{t,\infty}$. As in \eqref{eq:ei}, $G_k^T\le\bar r\,(1-\Lam_{T,\infty})+\Lam_{T,\infty}N_k$, and $\Lam_{t,T}\Lam_{T,\infty}=\Lam_{t,\infty}$. Hence
+\[
+ G_k^{t,q}-G_k^t\ \ge\ -2\bar r\,\bigl(\Lam_{t,T}-\Lam_{t,\infty}\bigr)+(-N_k)\,\Lam_{t,\infty},
+\]
+and $V_k^q(h_t)-V_k(h_t)\ge(-N_k)\pi-2\bar r\,\E_\mu[\Lam_{t,T}-\Lam_{t,\infty}\mid h_t]$. As $T\to\infty$, $\Lam_{t,T}$ decreases to $\Lam_{t,\infty}$ and is bounded by one, so the last expectation tends to zero. For large $T$ the plan is strictly better than following the strategy, against Lemma~\ref{lem:opt}.
+\end{proof}
+
+Without a public signal this is Lemma~2 of Part~1. The next lemma collects consequences used repeatedly.
+
+\begin{lemma}[Material histories]\label{lem:mat}
+Suppose that $N_k<0$ for some player $k$, let a profile be an exact equilibrium, and suppose that $p_j(h)<1$ for every player $j$ and every reached history $h$. Let $h_t$ be reached. Then:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=1pt,topsep=2pt]
+\item every history $h_s$ that extends $h_t$ and has $\mu(h_s)>0$ is reached and has $c(h_s)>0$;
+\item for $\mu(\cdot\mid h_t)$-almost every path there are infinitely many dates $s>t$ at which $h_s$ is material;
+\item let $\tau$ be the first date $s>t$ at which $h_s$ is material; then $X_i(h_t)=\E_\mu[V_i(h_\tau)\mid h_t]$, and if $h_t$ is idle, $V_i(h_t)=X_i(h_t)$;
+\item if $h_t$ is material, let $\tau_0=t$, let $\tau_{n+1}$ be the first date after $\tau_n$ at which the history is material, and $H_n=h_{\tau_n}$. For a bounded function $f$ on histories and a material history $h'$ of length $s+1$ let $(Kf)(h')=\E_\mu[f(h_{\tau'})\mid h']$, where $\tau'$ is the first date after $s$ at which the history is material. Then, for $\mu(\cdot\mid h_t)$-almost every path, every $\tau_n$ is finite and every $H_n$ is a material history, and $\E_\mu[f(H_{n+1})\mid h_t]=\E_\mu[(Kf)(H_n)\mid h_t]$ for every $n$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) If $h_s$ is reached, then $c(h_s)>0$ by hypothesis, and $\Lam_{0,s+1}=\Lam_{0,s}c(h_s)>0$, so every extension $h_{s+1}$ with $\mu(h_{s+1})>0$ is reached; induction on $s$.
+
+(ii) Under $\mu(\cdot\mid h_t)$, almost every path has $\mu(h_s)>0$ for all $s$, since there are countably many histories; by (i) all its histories after $t$ are reached and have $c>0$. On the event that only finitely many material dates follow $t$, $\Lam_{t,\infty}$ is a product of finitely many positive factors (idle factors are $1$), hence positive. By Lemma~\ref{lem:fund} this event has probability zero.
+
+(iii) At the dates $s$ with $t<s<\tau$ the history is idle, so $e_i(h_s)=0$ and $c(h_s)=1$, and \eqref{eq:Grec} gives $G_i^{t+1}=G_i^\tau$ on $\{\tau<\infty\}$, which has full probability by (ii). Whether $\tau=s$ is decided by $h_s$, so $\{\tau=s\}$ is a union of sets $[h_s]$, and
+\[
+ X_i(h_t)=\E_\mu[G_i^{t+1}\mid h_t]=\sum_{s>t}\ \sum_{h_s:\ \tau=s\text{ on }[h_s]}\mu(h_s\mid h_t)\,\E_\mu[G_i^s\mid h_s]=\E_\mu[V_i(h_\tau)\mid h_t].
+\]
+At an idle history $V_i=X_i$ by \eqref{eq:VQW}.
+
+(iv) Each $\tau_n$ is finite almost surely by (ii), and $H_n$ is reached by (i) and material by definition. Whether $\tau_n=s$ and $H_n=h'$ is decided by $h'$ (a history of length $s+1$), so the event $\{H_n=h'\}$ is either $[h']$ or empty; on it $\tau_{n+1}=\tau'$. Summing over $h'$ gives the identity.
+\end{proof}
+
+The law under which the next material history is averaged in (iii) and (iv) is the exogenous law $\mu$ of the signal: the probability that the game is still running is carried by the factors $\Lam$ inside $G$, and the values are already conditional on it.
+
+\begin{lemma}[The expected value at the next date]\label{lem:odds}
+Let a profile be an exact equilibrium, let $h_t$ be reached, let $p_k(h_t)<1$ for all players $k$, and let $p_i(h_t)>0$. Then, with $z_k$ the odds at $h_t$,
+\[
+ X_i(h_t)=\sum_{\varnothing\ne S\subseteq I\setminus\{i\}}z^S\,\bigl[r_i(S\cup\{i\})-r_i(S)\bigr].
+\]
+For three players, writing $j=i+1$ and $k=i-1$,
+\begin{align}
+ X_i&=z_j\bigl[r_i(\{i,j\})-M_{ij}\bigr]+z_k\bigl[r_i(\{i,k\})-M_{ik}\bigr]+z_jz_k\bigl[r_i(I)-r_i(\{j,k\})\bigr],\label{eq:X3}\\
+ Q_i&=\frac{z_j\,r_i(\{i,j\})+z_k\,r_i(\{i,k\})+z_jz_k\,r_i(I)}{(1+z_j)(1+z_k)}.\label{eq:Q3}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:opt}, $Q_i=V_i=W_i$. Divide both sides of $Q_i=W_i$ by $P^{-i}_p(\varnothing)>0$, use $P^{-i}_p(S)=z^SP^{-i}_p(\varnothing)$ and $r_i(\{i\})=0$. Formula \eqref{eq:Q3} is the definition of $Q_i$ written with odds.
+\end{proof}
+
+Without a public signal this is equation~(2) of Part~1, where $X_i$ is the value at the next date.
+
+\subsection{Verification for ordinary profiles}\label{sec:verify}
+
+For an ordinary profile and a player $i$ write $c_{-i}(t)=\prod_{k\ne i}(1-p_k(t))$, $e^W_i(t)=\sum_{S\ne\varnothing}P^{-i}_{p(t)}(S)\,r_i(S)$, and $Q_i(t)$ as in \eqref{eq:QX}. A plan of player $i$ from date $t$ is a law of a date in $\{t,t+1,\dots\}\cup\{\infty\}$; its \emph{payoff from $t$} is computed against the quit probabilities of the other players from date $t$ on.
+
+\begin{lemma}[Verification]\label{lem:verify}
+Let an ordinary profile and a player $i$ be given, and suppose that $\prod_{s\ge t}c_{-i}(s)=0$ for every $t$. Let $U$ be a bounded function of the date such that, for every $t$,
+\[
+ Q_i(t)\le U(t)\qquad\text{and}\qquad e^W_i(t)+c_{-i}(t)\,U(t+1)\le U(t).
+\]
+Then every plan of player $i$ from any date $t$ has payoff from $t$ at most $U(t)$.
+\end{lemma}
+
+\begin{proof}
+The payoff of a plan is the average, under its law, of the payoffs of quitting at a fixed date $T$ or never, so it suffices to treat these. For $t\le s\le T<\infty$ the payoff from $s$ of quitting at $T$ is
+\[
+ \pi_s(T)=\sum_{s\le u<T}\Bigl(\prod_{s\le v<u}c_{-i}(v)\Bigr)e^W_i(u)+\Bigl(\prod_{s\le v<T}c_{-i}(v)\Bigr)Q_i(T).
+\]
+Then $\pi_T(T)=Q_i(T)\le U(T)$, and $\pi_s(T)=e^W_i(s)+c_{-i}(s)\pi_{s+1}(T)\le e^W_i(s)+c_{-i}(s)U(s+1)\le U(s)$ if $\pi_{s+1}(T)\le U(s+1)$; backward induction gives $\pi_t(T)\le U(t)$. The same induction gives, for every $n>t$,
+\[
+ \sum_{t\le u<n}\Bigl(\prod_{t\le v<u}c_{-i}(v)\Bigr)e^W_i(u)+\Bigl(\prod_{t\le v<n}c_{-i}(v)\Bigr)U(n)\le U(t).
+\]
+Never quitting pays $\sum_{u\ge t}(\prod_{t\le v<u}c_{-i}(v))e^W_i(u)$, because the others quit with probability one. Letting $n\to\infty$, the second term on the left tends to zero since $U$ is bounded, and the payoff of never quitting is at most $U(t)$.
+\end{proof}
+
+\begin{lemma}[Values from a recursion]\label{lem:recursion}
+Let an ordinary profile satisfy $\prod_{s\ge t}c(s)=0$ for every $t$, where $c(s)$ is the probability that nobody quits at $s$. If a bounded function $v$ of the date satisfies $v(t)=e_i(t)+c(t)\,v(t+1)$ for every $t$, then $v(t)=G_i^t$ for every $t$; in particular $v(t)=V_i(t)$ at every reached date.
+\end{lemma}
+
+\begin{proof}
+$G_i^t$ satisfies the same recursion by \eqref{eq:Grec}, so $d(t)=v(t)-G_i^t$ satisfies $d(t)=\bigl(\prod_{t\le s<n}c(s)\bigr)d(n)$ for all $n>t$. The product tends to zero and $d$ is bounded.
+\end{proof}
+
+\section{Neutral and negative pair payoffs}\label{sec:nonpos}
+
+In this section we prove Theorem~\ref{thm:main}(1). In $G(r)$ every player has $N_i=-1<0$, so Lemma~\ref{lem:fund} applies to every exact equilibrium. At a reached history a player is \emph{active} if its hazard is positive. A reached history is a \emph{singleton}, \emph{pair} or \emph{full} history if exactly one, two or three players are active. We use repeatedly that an exact equilibrium has a material history: some history $h_0$ has $\mu(h_0)>0$ and is reached, and if every reached history that extends it were idle, then every such history would have $c=1$, every extension with positive probability would again be reached, and $\Lam_{0,\infty}=1$ almost surely on $[h_0]$, against Lemma~\ref{lem:fund}.
+
+\subsection{Neutral pair payoffs}\label{sec:neutral}
+
+\begin{proposition}\label{prop:neutral}
+The game $G(r)$ with $r_{ij}=0$ for all $i\ne j$ has no exact equilibrium, with or without a public signal.
+\end{proposition}
+
+\begin{proof}
+Suppose a profile is an exact equilibrium.
+
+\emph{Step 1: values are nonnegative.} Every coalition that contains player $i$ pays it $0$, so $Q_i(h)=0$ at every history. By Lemma~\ref{lem:opt}, $V_i(h)\ge0$ at every reached history, and $V_i(h)=0$ if player $i$ is active at $h$.
+
+\emph{Step 2: wait now and quit next.} Since $Q_i\equiv0$, the value of plan (c) at a reached history with hazards $p$ is
+\[
+ C_i=p_{i+1}(1-p_{i-1})\cdot1+p_{i-1}(1-p_{i+1})\cdot(-1)+p_{i+1}p_{i-1}\cdot1=p_{i+1}-p_{i-1}+p_{i+1}p_{i-1},
+\]
+using $r_i(\{i+1\})=1$, $r_i(\{i-1\})=-1$ and $r_i(\{i+1,i-1\})=1$. If player $i$ is active, Lemma~\ref{lem:opt} gives $C_i\le V_i=0$.
+
+\emph{Step 3: at most one active player.} Since $\sum_ip_ip_{i+1}=\sum_ip_{i-1}p_i$,
+\[
+ \sum_{i}p_i\,C_i=\sum_ip_ip_{i+1}-\sum_ip_ip_{i-1}+3p_0p_1p_2=3p_0p_1p_2 .
+\]
+Each term $p_iC_i$ is at most zero (it is zero if $p_i=0$ and $C_i\le0$ otherwise), so $p_0p_1p_2=0$ and no reached history is full. If exactly the players $i$ and $i+1$ are active, then $p_{i-1}=0$ and $C_i=p_{i+1}>0$, against Step~2. Hence at every reached history at most one player is active; this includes hazards equal to one.
+
+\emph{Step 4: all values vanish.} Let $h_t$ be reached. For $s\ge t$, $\Lam_{t,s}>0$ and $\mu(h_s)>0$ imply that $h_s$ is reached, since $\Lam_{0,s}=\Lam_{0,t}\Lam_{t,s}$. At such $h_s$ only singleton quitting sets have positive probability, and each pays the three players a total of $\sum_iM_{ij}=0$. By \eqref{eq:ei},
+\[
+ \sum_iV_i(h_t)=\E_\mu\Bigl[\sum_{s\ge t}\Lam_{t,s}\sum_{D\ne\varnothing}P_{p(h_s)}(D)\sum_ir_i(D)\Bigm|h_t\Bigr]-3\,\E_\mu[\Lam_{t,\infty}\mid h_t]=0,
+\]
+the last term by Lemma~\ref{lem:fund}. With Step~1, $V_i(h_t)=0$ for every player and every reached history.
+
+\emph{Step 5: the harmed player.} Let $h_t$ be a material history, with active player $j$ and $p=p_j(h_t)>0$, and let $i=j+1$, the player harmed by $j$. Player $i$ is not active, so $V_i(h_t)=W_i(h_t)=-p+(1-p)X_i(h_t)$ by Lemma~\ref{lem:opt}. If $p=1$ this is $-1$. If $p<1$, then $c(h_t)=1-p>0$, every history $h_{t+1}$ that extends $h_t$ with positive probability is reached, $X_i(h_t)=0$ by Step~4, and $V_i(h_t)=-p$. In both cases $V_i(h_t)<0$, against Step~4.
+\end{proof}
+
+\subsection{Negative pair payoffs}\label{sec:neg}
+
+\begin{proposition}\label{prop:negative}
+The game $G(r)$ with $r_{ij}\in[-1/4,0)$ for all $i\ne j$ has no exact equilibrium, with or without a public signal.
+\end{proposition}
+
+\begin{proof}
+Write $u_{ij}=-r_{ij}\in(0,1/4]$ and $b=\max_{i\ne j}u_{ij}\le1/4$. Suppose a profile is an exact equilibrium. In a pair $\{i,i+1\}$ we call $i$ the \emph{favoured} player and $i+1$ the \emph{adverse} player: a solo quit of $i+1$ gives $i$ the payoff $1$, and a solo quit of $i$ gives $i+1$ the payoff $-1$.
+
+\emph{Step 1: the sum of the values.} Let $\Sigma(h)=\sum_iV_i(h)$. The three payoffs of a quitting set sum to $0$ for a singleton and for the triple, and to $1-u_{ij}-u_{ji}\in[1-2b,1)$ for a pair $\{i,j\}$. As in Step~4 of Proposition~\ref{prop:neutral}, with Lemma~\ref{lem:fund},
+\begin{equation}\label{eq:Sigma}
+ 0\ \le\ \Sigma(h_t)\ \le\ \pi_2(h_t):=\E_\mu\Bigl[\sum_{s\ge t}\Lam_{t,s}\sum_{|D|=2}P_{p(h_s)}(D)\Bigm|h_t\Bigr]
+\end{equation}
+at every reached $h_t$; $\pi_2(h_t)$ is the probability, given $h_t$ and that the game is running, that it ends with two quitters.
+
+\emph{Step 2: no full histories and no hazard equal to one.} At a reached history with hazards $p$, since the triple pays $0$,
+\begin{equation}\label{eq:Qneg}
+ Q_i=-u_{i,i+1}\,p_{i+1}(1-p_{i-1})-u_{i,i-1}\,p_{i-1}(1-p_{i+1})\ \le\ 0 .
+\end{equation}
+(a) If exactly one player $j$ is active and $p_j=1$, the harmed player $i=j+1$ is not active, and $V_i=W_i=M_{ij}=-1$, while $V_i\ge Q_i=-u_{ij}\ge-b>-1$ by Lemma~\ref{lem:opt}.
+(b) Let exactly the players $i,i+1$ be active, with hazards $p=p_i$ and $q=p_{i+1}$. If $q=1$, the plan ``wait now and follow'' gives player $i$ the payoff $W_i=M_{i,i+1}=1$, while $V_i=Q_i=-u_{i,i+1}<0$; this contradicts $V_i\ge W_i$. If $q<1$ and $p=1$, player $i+1$ has $0<q<1$, so $V_{i+1}=W_{i+1}=M_{i+1,i}=-1$ and $V_{i+1}=Q_{i+1}=-u_{i+1,i}\ge-b>-1$, a contradiction. So $0<p,q<1$.
+(c) Let all three players be active. Then $V_i=Q_i\le0$ for all $i$, and $\Sigma\ge0$ forces $Q_i=0$ for all $i$. By \eqref{eq:Qneg} and $u>0$, $Q_i=0$ with $p_{i\pm1}>0$ requires $p_{i-1}=p_{i+1}=1$. This for all $i$ means that all three hazards are one; then $W_i=r_i(\{i+1,i-1\})=1>0=V_i$, a contradiction.
+Hence every material history is a singleton history whose active player has a hazard in $(0,1)$, or a pair history whose two active players have hazards in $(0,1)$. In particular Lemma~\ref{lem:mat} applies.
+
+\emph{Step 3: the largest hazard.} Let $H=\sup\{p_j(h):h\text{ reached},\ j\in I\}$. Since there is a material history, $0<H\le1$. The supremum need not be attained.
+
+\emph{Step 4: a lower bound for all values.} We show $V_i(h)\ge-bH$ at every reached $h$. At an idle history $V_i\ge Q_i=0$. At a singleton history with active player $j$ and hazard $p$, $V_j=Q_j=0$ and, for $i\ne j$, $V_i\ge Q_i=-u_{ij}p\ge-bH$. At a pair history with active players $i,i+1$ and hazards $p,q$, $V_i=Q_i=-u_{i,i+1}q\ge-bH$ and $V_{i+1}=Q_{i+1}=-u_{i+1,i}p\ge-bH$, and the passive player $i-1$ has $V_{i-1}=\Sigma-V_i-V_{i+1}\ge\Sigma\ge0$. Since every history $h_{t+1}$ that extends a reached $h_t$ with positive probability is reached (Lemma~\ref{lem:mat}(i)), also $X_i(h_t)\ge-bH$.
+
+\emph{Step 5: the adverse hazard is small.} At a pair history with active players $i,i+1$, hazards $p,q$ and odds $z_i=p/(1-p)$, $z_{i+1}=q/(1-q)$, $z_{i-1}=0$, Lemma~\ref{lem:odds} gives
+\begin{equation}\label{eq:pairX}
+ X_i=-(1+u_{i,i+1})\frac{q}{1-q},\qquad X_{i+1}=(1-u_{i+1,i})\frac{p}{1-p}.
+\end{equation}
+(For player $i+1$ the next player $i+2=i-1$ has odds zero.) With Step~4, $q\le q/(1-q)\le bH/(1+u_{i,i+1})<bH$: the hazard of the adverse player is less than $bH$.
+
+\emph{Step 6: few pairs.} At a pair history, the probability $pq$ that exactly the pair quits satisfies $pq\le bH\,p\le bH\,(p+q-pq)=bH\,(1-c)$, by Step~5. At other reached histories no pair quits. Hence $\sum_{|D|=2}P_{p(h)}(D)\le bH\,(1-c(h))$ at every reached $h$, and since $\sum_{s\ge t}\Lam_{t,s}(1-c(h_s))=1-\Lam_{t,\infty}\le1$, \eqref{eq:Sigma} gives $\Sigma(h)\le\pi_2(h)\le bH$ at every reached $h$.
+
+\emph{Step 7: an upper bound for all values.} We show $V_i(h)\le(2b+b^2)H$ at every reached $h$. At a singleton history with active player $j$ and hazard $p$, $V_j=0$, and for $i\ne j$, with $k$ the third player, $V_i=\Sigma-V_j-V_k\le bH+bp\le2bH$, because $V_k\ge Q_k=-u_{kj}p\ge-bp$. At a pair history the active players have $V=Q\le0$, and the passive player has
+\[
+ V_{i-1}=\Sigma-V_i-V_{i+1}=\Sigma+u_{i,i+1}q+u_{i+1,i}p\le bH+b\cdot bH+bH=(2b+b^2)H .
+\]
+At an idle history $V_i(h)=\E_\mu[V_i(h_\tau)\mid h]$ by Lemma~\ref{lem:mat}(iii), an average of values at material histories. Consequently $X_i(h)\le(2b+b^2)H$ at every reached $h$.
+
+\emph{Step 8: a lower bound for the next value.} At a singleton history with active player $j$ and hazard $p\in(0,1)$, the harmed player $i=j+1$ is not active, so $V_i=W_i=-p+(1-p)X_i$, and $V_i\ge Q_i=-u_{ij}p\ge-bp$. Hence $X_i\ge(1-b)p/(1-p)\ge(1-b)p$. At a pair history, \eqref{eq:pairX} gives $X_{i+1}\ge(1-b)p$, where $p$ is the hazard of the favoured player. With Step~7,
+\[
+ (1-b)\,p\le(2b+b^2)\,H
+\]
+for every hazard $p$ of the active player of a singleton history and of the favoured player of a pair history.
+
+\emph{Step 9: conclusion.} Every positive hazard at a reached history is either of the kind in Step~8 or the hazard of an adverse player, which is less than $bH$ by Step~5. Since $H>0$ and $bH<H$, the supremum of the hazards of the kind in Step~8 equals $H$, and Step~8 gives $(1-b)H\le(2b+b^2)H$, that is $b^2+3b-1\ge0$. But $b\le1/4$ gives $b^2+3b-1\le\frac1{16}+\frac34-1<0$. This contradiction proves the proposition.
+\end{proof}
+
+\begin{remark}[The interval of Remark~\ref{rem:sharpb}]\label{rem:sharpb2}
+Steps~1--8 use only $b<1/2$: Step~1 needs $1-2b\ge0$, and Steps~2 and~8 need $b<1$. Step~9 needs $b^2+3b-1<0$, that is $b<b_*=(\sqrt{13}-3)/2\approx0.3028<1/2$. Hence the same proof, with $b=\max_{i\ne j}u_{ij}$, shows that $G(r)$ has no exact equilibrium whenever $r_{ij}\in(-b_*,0)$ for all $i\ne j$.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(1)]
+Propositions~\ref{prop:neutral} and~\ref{prop:negative}.
+\end{proof}
+
+\section{The critical ray}\label{sec:ray}
+
+In this section $r_{ij}=a>0$ for all $i\ne j$, and $F,R$ are the functions \eqref{eq:FR}. At a reached history at which all hazards are below one, the odds are $z=(z_0,z_1,z_2)$, and $(Mz)_i=z_{i+1}-z_{i-1}$. If moreover player $i$ is active and the profile is an exact equilibrium, Lemma~\ref{lem:odds} gives
+\begin{align}
+ Q_i&=\frac{a\,(z_{i+1}+z_{i-1})}{(1+z_{i+1})(1+z_{i-1})},\label{eq:Qray}\\
+ X_i&=a\,(z_{i+1}+z_{i-1})-(Mz)_i-z_{i+1}z_{i-1},\label{eq:Xray}
+\end{align}
+since $r_i(\{i,j\})=a$, $M_{i,i+1}=1$, $M_{i,i-1}=-1$, $r_i(I)=0$ and $r_i(\{i+1,i-1\})=1$. Formula \eqref{eq:Qray} holds at every history with $p_{i\pm1}<1$, whether $i$ is active or not.
+
+\subsection{Supports}\label{sec:supports}
+
+\begin{lemma}[Supports]\label{lem:supp}
+Let $0<a<1$ and let a profile of $G(a)$, with or without a public signal, be an exact equilibrium. Then $V_i(h)\ge0$ at every reached history $h$, and at every material history all three players are active, with hazards in $(0,1)$. In particular the hypotheses of Lemma~\ref{lem:mat} hold.
+\end{lemma}
+
+\begin{proof}
+\emph{(a) Nonnegative values.} At any history $Q_i=a\,[p_{i+1}(1-p_{i-1})+p_{i-1}(1-p_{i+1})]\ge0$, since the triple pays $0$. By Lemma~\ref{lem:opt}, $V_i\ge Q_i\ge0$ at every reached history.
+
+\emph{(b) No pair histories.} Let exactly the players $i,i+1$ be active at a reached history, with hazards $p,q>0$ (possibly equal to one). Player $i$ is active, so $V_i=Q_i=aq$. The plan ``wait now and quit at the next date'' pays $C_i=q\,M_{i,i+1}+(1-q)\,\E_\mu[Q_i(h_{t+1})\mid h_t]\ge q$, because $Q_i\ge0$ everywhere. Since $a<1$ and $q>0$, $C_i>V_i$, against Lemma~\ref{lem:opt}.
+
+\emph{(c) No singleton history with a hazard equal to one.} If only $j$ is active and $p_j=1$, the harmed player $i=j+1$ is not active and $V_i=W_i=M_{ij}=-1<0$, against (a).
+
+\emph{(d) No full history with a hazard equal to one.} Let all three players be active and $p_j=1$. Let $i=j-1$, the player favoured by $j$, and $k=i-1$ the third player. If player $i$ waits, $j$ quits for sure, and player $i$ receives $M_{ij}=1$ if $k$ waits and $r_i(\{j,k\})=1$ if $k$ quits: $W_i=1$. If it quits, it receives $r_i(\{i,j\})=a$ if $k$ waits and $r_i(I)=0$ if $k$ quits: $Q_i\le a<1$. Player $i$ is active, so $V_i=Q_i<W_i$, against Lemma~\ref{lem:opt}.
+
+By (b)--(d), every material history is either a singleton history whose active player has a hazard in $(0,1)$ or a full history with all hazards in $(0,1)$. Hence all hazards at reached histories are below one, and Lemma~\ref{lem:mat} applies.
+
+\emph{(e) No singleton histories.} Let $h_t$ be a singleton history with active player $j$ and hazard $p\in(0,1)$. The opponents of $j$ are not active, so $V_j(h_t)=Q_j(h_t)=0$ and $V_j(h_t)=W_j(h_t)=X_j(h_t)$. By Lemma~\ref{lem:mat}(iii), $\E_\mu[V_j(h_\tau)\mid h_t]=X_j(h_t)=0$, where $h_\tau$ is the next material history, and by (a) $V_j(h_\tau)=0$ almost surely. At $h_\tau$, if all three players are active, then $V_j\ge Q_j=a\,[p_{j+1}(1-p_{j-1})+p_{j-1}(1-p_{j+1})]>0$; if a single player $j'\ne j$ is active, then $V_j\ge Q_j=a\,p_{j'}>0$. Both are impossible, so $h_\tau$ is again a singleton history with active player $j$, almost surely. Applying this to the material histories $H_0=h_t,H_1,H_2,\dots$ of Lemma~\ref{lem:mat}(iv), by induction on $n$ (the conditional law given $H_n$ is $\mu(\cdot\mid H_n)$), almost surely every $H_n$ is a singleton history with active player $j$. Thus, given $h_t$ and that the game is running, at every later date at most player $j$ quits, and by Lemma~\ref{lem:fund} somebody quits with probability one. Hence player $j+1$, who receives $M_{j+1,j}=-1$ from a solo quit of $j$, has $V_{j+1}(h_t)=-1$, against (a). This is the argument of Step~7(b)--(c) of the proof of Theorem~1 of Part~1 (\hyperlink{cite.atashbar2026a}{Atashbar}, \hyperlink{cite.atashbar2026a}{2026a}), in the present setting.
+\end{proof}
+
+\begin{remark}[Full histories for all $a\in(0,1)$]\label{rem:coactive}
+Lemma~\ref{lem:supp} holds for every $a\in(0,1)$: in every exact equilibrium of $G(a)$ with $0<a<1$ (if there is one), all three players are active at every material history. For $1/4<a<1$ we show only the stationary equilibrium of Theorem~\ref{thm:main}(3), and we do not describe all exact equilibria.
+\end{remark}
+
+\subsection{Symmetry}\label{sec:symmetry}
+
+\begin{lemma}[Stage equations]\label{lem:stage}
+Let $0<a\le1/4$ and let a profile of $G(a)$, with or without a public signal, be an exact equilibrium. At every material history $h$, \eqref{eq:Qray} and \eqref{eq:Xray} hold for all $i$, $V_i(h)=Q_i(h)$, and
+\[
+ X_i(h)=\E_\mu\bigl[Q_i(h_\tau)\mid h\bigr]\ \ge\ 0,
+\]
+where $h_\tau$ is the next material history. Moreover $z_j(h)\le49/50$ for every player $j$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:supp} all players are active at $h$ with hazards in $(0,1)$, so \eqref{eq:Qray}, \eqref{eq:Xray} and $V_i=Q_i$ hold, the latter by Lemma~\ref{lem:opt}. By Lemma~\ref{lem:mat}(iii), $X_i(h)=\E_\mu[V_i(h_\tau)\mid h]$, and $V_i=Q_i\ge0$ at the material history $h_\tau$.
+
+Fix $i$ and write $z_f=z_{i+1}$ (the odds of the opponent that favours $i$) and $z_h=z_{i-1}$ (the opponent that harms $i$); both are positive. By \eqref{eq:Xray}, $X_i\ge0$ reads
+\begin{equation}\label{eq:Xnonneg}
+ (1-a)\,z_f+z_fz_h\le(1+a)\,z_h .
+\end{equation}
+In particular $z_{i+1}\le\varrho\,z_{i-1}$ for every $i$, with $\varrho=(1+a)/(1-a)$. Applied to $i+1$ and to $i-1$ this gives $z_{i-1}\le\varrho\,z_i$ and $z_i\le\varrho\,z_{i+1}$, so $z_f/z_h=z_{i+1}/z_{i-1}\ge\varrho^{-2}$. Dividing \eqref{eq:Xnonneg} by $z_h$,
+\[
+ z_f\le1+a-(1-a)\frac{z_f}{z_h}\le1+a-(1-a)\varrho^{-2}=1+a-\frac{(1-a)^3}{(1+a)^2}=:\gamma(a).
+\]
+The function $\gamma$ is increasing on $(0,1)$: $\gamma'(a)=1+3(1-a)^2(1+a)^{-2}+2(1-a)^3(1+a)^{-3}>0$. Hence $z_{i+1}\le\gamma(1/4)=\frac54-\frac{27/64}{25/16}=\frac54-\frac{27}{100}=\frac{49}{50}$. Every player is $i+1$ for some $i$.
+\end{proof}
+
+\begin{proposition}[Symmetry]\label{prop:sym}
+Let $0<a\le1/4$ and let a profile of $G(a)$, with or without a public signal, be an exact equilibrium. At every material history the three players have the same hazard.
+\end{proposition}
+
+\begin{proof}
+For a vector $w\in\R^3$ let $Pw=w-\frac13(w_0+w_1+w_2)\one$ be the orthogonal projection onto the plane of vectors with zero sum, and $\|\cdot\|$ the Euclidean norm. For every $w$,
+\begin{equation}\label{eq:proj}
+ 3\|Pw\|^2=3\sum_iw_i^2-\Bigl(\sum_iw_i\Bigr)^2=\sum_{i<j}(w_i-w_j)^2 .
+\end{equation}
+At a material history $h$ let $z=z(h)$, $s=z_0+z_1+z_2$ and $v=Pz=z-\frac s3\one$.
+
+\emph{(a) Quit payoffs.} By \eqref{eq:Qray}, $Q_i=a\,(p_j+p_k-2p_jp_k)$, where $j,k$ are the opponents of $i$, and hence $Q_i-Q_j=a\,(p_j-p_i)(1-2p_k)$. Since $|1-2p_k|\le1$ and $p=z/(1+z)$ has derivative $(1+z)^{-2}\le1$, $|Q_i-Q_j|\le a\,|z_i-z_j|$, and by \eqref{eq:proj}
+\begin{equation}\label{eq:PQ}
+ \|PQ(h)\|\le a\,\|v\| .
+\end{equation}
+
+\emph{(b) Expected next values.} Let $e_2=z_0z_1+z_0z_2+z_1z_2$. Then $z_{i+1}z_{i-1}=e_2-z_i(s-z_i)$, and \eqref{eq:Xray} reads $X_i=as-az_i-(Mz)_i-e_2+sz_i-z_i^2$. The projection removes the constants $as$ and $e_2$. The columns and rows of $M$ sum to zero, so $Mz=Mv$ and $P(Mz)=Mv$. Writing $z_i=v_i+s/3$, $z_i^2=v_i^2+\frac{2s}3v_i+\frac{s^2}9$. Hence, with $v\circ v=(v_0^2,v_1^2,v_2^2)$,
+\begin{equation}\label{eq:PX}
+ PX(h)=-Mv+\Bigl(\frac s3-a\Bigr)v-P(v\circ v).
+\end{equation}
+
+\emph{(c) Expansion.} The matrix $M$ is antisymmetric, so $\langle Mv,v\rangle=0$, and $M^{\top}M=3I-\one\one^{\top}$, so $\|Mv\|^2=3\|v\|^2$ because $\sum_iv_i=0$. Hence $\|-Mv+\beta v\|=(3+\beta^2)^{1/2}\|v\|\ge\sqrt3\,\|v\|$ for every real $\beta$. By Lemma~\ref{lem:stage}, $0<z_i\le49/50$, so $|v_i|=|2z_i-z_j-z_k|/3\le\frac23\cdot\frac{49}{50}=\frac{49}{75}$, and $\|P(v\circ v)\|\le\|v\circ v\|=(\sum_iv_i^4)^{1/2}\le\frac{49}{75}\|v\|$. By \eqref{eq:PX},
+\begin{equation}\label{eq:expand}
+ \|PX(h)\|\ \ge\ c_*\,\|v\|,\qquad c_*=\sqrt3-\frac{49}{75}>1,
+\end{equation}
+where $c_*>1$ because $(1+\frac{49}{75})^2=\frac{15376}{5625}<3$.
+
+\emph{(d) Iteration.} By Lemma~\ref{lem:stage}, $X(h)=\E_\mu[Q(h_\tau)\mid h]$, and $P$ is linear, so $PX(h)=\E_\mu[PQ(h_\tau)\mid h]$. With \eqref{eq:PQ} and \eqref{eq:expand},
+\[
+ c_*\|v(h)\|\le\|PX(h)\|\le\E_\mu\bigl[\|PQ(h_\tau)\|\bigm|h\bigr]\le a\,\E_\mu\bigl[\|v(h_\tau)\|\bigm|h\bigr].
+\]
+Let $f(h)=\|v(h)\|$ at material histories (and $f=0$ elsewhere). In the notation of Lemma~\ref{lem:mat}(iv) this says $Kf\ge(c_*/a)f$ at material histories. Starting from a material history $h_t$, Lemma~\ref{lem:mat}(iv) and induction give $\E_\mu[f(H_n)\mid h_t]\ge(c_*/a)^nf(h_t)$ for every $n$. The left side is at most $\sqrt3\cdot\frac{49}{75}$, and $c_*/a>1$. Hence $f(h_t)=0$: the odds, and so the hazards, are equal at $h_t$.
+\end{proof}
+
+\subsection{The symmetric recursion}\label{sec:recursion}
+
+When the three odds are equal to $z$, \eqref{eq:Qray} and \eqref{eq:Xray} become
+\begin{equation}\label{eq:symFR}
+ Q_i=F(z),\qquad X_i=R(z),
+\end{equation}
+since $Mz=0$. Let $\Delta(z)=F(z)-R(z)$ and $g(z)=(1+z)^2/(2+z)=z+1/(z+2)$.
+
+\begin{lemma}[The functions $F$ and $R$]\label{lem:FR}
+Let $a>0$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=1pt,topsep=2pt]
+\item $F(0)=0$, $F'(z)=2a(1-z)/(1+z)^3$, so $F$ is strictly increasing on $[0,1]$; and $F(1/w)=F(w)$ for $w>0$.
+\item $\Delta(z)=z^2\bigl[1-2a(2+z)/(1+z)^2\bigr]=z^2\bigl[1-2a/g(z)\bigr]$, and $g$ is strictly increasing on $[0,\infty)$ with $g(0)=1/2$ and $g(z)\to\infty$. If $a\le1/4$, then $\Delta(z)>0$ for all $z>0$.
+\item If $a=1/4$, then $\Delta(z)=z^3(3+2z)/\bigl(2(1+z)^2\bigr)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Direct differentiation; $F(1/w)=2a w^{-1}/(1+w^{-1})^2=2aw/(w+1)^2$. (ii) $F(z)-2az=2az\,[1-(1+z)^2]/(1+z)^2=-2az^2(2+z)/(1+z)^2$, so $\Delta(z)=z^2-2az^2(2+z)/(1+z)^2$. Also $(1+z)^2=z(z+2)+1$, so $g(z)=z+1/(z+2)$, and $g'(z)=1-(z+2)^{-2}>0$. For $z>0$, $g(z)>1/2\ge2a$ when $a\le1/4$. (iii) With $2a=1/2$, $\Delta(z)=z^2\,[2(1+z)^2-(2+z)]/(2(1+z)^2)=z^2(3z+2z^2)/(2(1+z)^2)$.
+\end{proof}
+
+\begin{lemma}[The next odds]\label{lem:root}
+Let $0<a\le1/4$ and $z\in(0,2a)$. Then $0<R(z)<F(z)$, and the equation $F(w)=R(z)$ has exactly one solution $w\in(0,2a)$; this solution lies in $(0,z)$. Its only other positive solution is $1/w>1>2a$.
+\end{lemma}
+
+\begin{proof}
+$R(z)=z(2a-z)>0$, and $R(z)<F(z)$ by Lemma~\ref{lem:FR}(ii). Since $2a\le1/2<1$, $F$ is strictly increasing on $[0,1]\supset[0,z]$, with $F(0)=0<R(z)<F(z)$, so $F(w)=R(z)$ has exactly one solution $w$ in $[0,1]$, and $w\in(0,z)$. For $w'>1$, $F(w')=F(1/w')$ with $1/w'\in(0,1)$, so $F(w')=R(z)$ if and only if $1/w'=w$. Thus the positive solutions are $w$ and $1/w>1>2a$.
+\end{proof}
+
+\begin{lemma}[Rates]\label{lem:rates}
+Let $0<a\le1/4$, $z_0\in(0,2a)$, and let $z_{n+1}$ be the solution in $(0,2a)$ of $F(z_{n+1})=R(z_n)$. Then $(z_n)$ is strictly decreasing and tends to $0$,
+\[
+ z_n\sim\frac{2a}{(1-4a)\,n}\quad(a<\tfrac14),\qquad z_n\sim\frac1{\sqrt{6n}}\quad(a=\tfrac14),
+\]
+and $\sum_nz_n=\infty$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:root}, $0<z_{n+1}<z_n$, so $z_n$ decreases to a limit $L\in[0,2a)$. By continuity $F(L)=R(L)$, so $\Delta(L)=0$ and $L=0$ by Lemma~\ref{lem:FR}(ii). Let $d_n=z_n-z_{n+1}>0$. By the mean value theorem $\Delta(z_n)=F(z_n)-F(z_{n+1})=F'(\xi_n)\,d_n$ for some $\xi_n\in(z_{n+1},z_n)$, and $F'(\xi_n)\to F'(0)=2a$.
+
+Let $a<1/4$. By Lemma~\ref{lem:FR}(ii), $\Delta(z)/z^2\to1-4a$ as $z\to0$, so $d_n/z_n^2\to\kappa:=(1-4a)/(2a)>0$. Then $d_n/z_n\to0$, so $z_{n+1}/z_n\to1$, and
+\[
+ \frac1{z_{n+1}}-\frac1{z_n}=\frac{d_n}{z_n^2}\cdot\frac{z_n}{z_{n+1}}\to\kappa .
+\]
+By the Stolz--Ces\`aro theorem $1/(nz_n)\to\kappa$, that is $z_n\sim1/(\kappa n)=2a/((1-4a)n)$.
+
+Let $a=1/4$. By Lemma~\ref{lem:FR}(iii), $\Delta(z)/z^3\to3/2$, and $F'(0)=1/2$, so $d_n/z_n^3\to3$; again $z_{n+1}/z_n\to1$, and
+\[
+ \frac1{z_{n+1}^2}-\frac1{z_n^2}=\frac{d_n\,(z_n+z_{n+1})}{z_n^2z_{n+1}^2}=\frac{d_n}{z_n^3}\Bigl(\frac{z_n}{z_{n+1}}\Bigr)^2\Bigl(1+\frac{z_{n+1}}{z_n}\Bigr)\to6 .
+\]
+By the Stolz--Ces\`aro theorem $1/(nz_n^2)\to6$, that is $z_n\sim(6n)^{-1/2}$. In both cases $z_n$ is eventually larger than a positive multiple of $1/n$, so $\sum_nz_n=\infty$.
+\end{proof}
+
+\begin{lemma}[Symmetric calendars]\label{lem:symcal}
+Let $a>0$, let $t_0<t_1<\cdots$ be dates and $z_0,z_1,\ldots$ positive numbers with $F(z_{n+1})=R(z_n)$ for every $n$ and $\sum_nz_n=\infty$. In the ordinary profile of $G(a)$ in which every player quits with probability $z_n/(1+z_n)$ at date $t_n$ and nobody quits with positive probability at other dates, every date is reached, $V_i(t)=F(z_n)$ for $t_{n-1}<t\le t_n$ (with $t_{-1}=-1$), and the profile is an exact equilibrium, exact at every date.
+\end{lemma}
+
+\begin{proof}
+All hazards are below one, so every date is reached. For a player $i$, the opponents wait at all dates with probability $\prod_n(1+z_n)^{-2}=\exp(-2\sum_n\log(1+z_n))$, and the same holds from any date on. Since $R(z_n)=F(z_{n+1})>0$, $z_n<2a$; as $\log(1+z)\ge z/(1+2a)$ for $0\le z\le2a$, $\sum_n\log(1+z_n)=\infty$ and these products are zero; so is the probability that nobody ever quits.
+
+Let $v(t)=F(z_n)$ for $t_{n-1}<t\le t_n$; it is bounded by $\max F=a/2$. At a date $t$ that is not one of the $t_n$, nobody quits, $e_i(t)=0$, $c(t)=1$, $c_{-i}(t)=1$, $e^W_i(t)=0$, $Q_i(t)=0$, and $v(t)=v(t+1)$. At $t=t_n$, with $z=z_n$ and each player quitting with probability $z/(1+z)$: each singleton has probability $z(1+z)^{-3}$, and the three singletons pay player $i$ a total of $0+1-1=0$; each pair has probability $z^2(1+z)^{-3}$, and the pairs pay $a,a,1$; the triple pays $0$. Hence
+\[
+ e_i(t_n)+c(t_n)\,v(t_n+1)=\frac{(2a+1)z^2+R(z)}{(1+z)^3}=\frac{2az^2+2az}{(1+z)^3}=F(z)=v(t_n),
+\]
+using $v(t_n+1)=F(z_{n+1})=R(z_n)$. By Lemma~\ref{lem:recursion}, $v=V_i$. For Lemma~\ref{lem:verify} with $U=v$: at dates other than the $t_n$, $Q_i=0\le v$ and $e^W_i+c_{-i}v(t+1)=v(t)$; at $t_n$, $Q_i(t_n)=F(z)=v(t_n)$ by \eqref{eq:Qray}, and
+\[
+ e^W_i(t_n)+c_{-i}(t_n)\,v(t_n+1)=\frac{z-z+z^2+R(z)}{(1+z)^2}=\frac{2az}{(1+z)^2}=v(t_n).
+\]
+Hence every plan of player $i$ from any date $t$ pays at most $v(t)=V_i(t)$, and the regret is zero at every date.
+\end{proof}
+
+\begin{proposition}[Ordinary exact equilibria]\label{prop:ordinary}
+Let $0<a\le1/4$. An ordinary profile of $G(a)$ is an exact equilibrium if and only if it has the form described in Theorem~\ref{thm:main}(2)(b). Every such profile is exact at every date, its odds satisfy Lemma~\ref{lem:rates}, and it is not periodic after finitely many dates.
+\end{proposition}
+
+\begin{proof}
+Let an ordinary profile be an exact equilibrium. By Lemma~\ref{lem:supp}, at every material date all three players are active with hazards in $(0,1)$; every date is reached, and by Lemma~\ref{lem:mat}(ii) there are infinitely many material dates $t_0<t_1<\cdots$. By Proposition~\ref{prop:sym} the three hazards at $t_n$ are equal; let $z_n$ be the common odds. Without a public signal, Lemma~\ref{lem:stage} and \eqref{eq:symFR} give $R(z_n)=X_i(t_n)=Q_i(t_{n+1})=F(z_{n+1})$. Since $F(z_{n+1})>0$, $R(z_n)>0$ and $z_n<2a$, for every $n$. By Lemma~\ref{lem:root}, $z_{n+1}$ is the unique solution in $(0,2a)$ of $F(z_{n+1})=R(z_n)$. So the profile has the stated form.
+
+Conversely, a profile of the stated form has $\sum_nz_n=\infty$ by Lemma~\ref{lem:rates}, and is an exact equilibrium, exact at every date, by Lemma~\ref{lem:symcal}.
+
+If the quit probabilities were periodic from some date $t_*$ on, the set $\{p_i(t):t\ge t_*\}$ would be finite; but it contains the values $z_n/(1+z_n)$ for all $n$ with $t_n\ge t_*$, which are infinitely many and distinct because $(z_n)$ is strictly decreasing.
+\end{proof}
+
+\subsection{Finite homogeneous implementations}\label{sec:finite}
+
+\begin{lemma}[Geometric tails]\label{lem:geom}
+Let $\tilde K$ be a nonnegative matrix on a finite set $\mathcal X$ whose row sums are at most one, and let $\nu$ be a probability vector on $\mathcal X$. If $\nu\tilde K^T\one\to0$ as $T\to\infty$, there are $C<\infty$ and $\rho<1$ with $\nu\tilde K^T\one\le C\rho^T$ for all $T$.
+\end{lemma}
+
+\begin{proof}
+Since $\tilde K\one\le\one$ and $\tilde K\ge0$, the vectors $\tilde K^T\one$ decrease in $T$. Let $\mathcal R$ be the set of $x$ with $(\nu\tilde K^n)(x)>0$ for some $n\ge0$. For $x\in\mathcal R$ with $(\nu\tilde K^n)(x)=\alpha>0$, $\nu\tilde K^{n+T}\one\ge\alpha\,(\tilde K^T\one)(x)$, so $(\tilde K^T\one)(x)\to0$. As $\mathcal R$ is finite, there is $T_*\ge1$ with $(\tilde K^{T_*}\one)(x)\le1/2$ for all $x\in\mathcal R$. Every vector $\nu\tilde K^n$ vanishes outside $\mathcal R$, so $\nu\tilde K^{(m+1)T_*}\one=(\nu\tilde K^{mT_*})\tilde K^{T_*}\one\le\frac12\,\nu\tilde K^{mT_*}\one$, and by induction $\nu\tilde K^{mT_*}\one\le2^{-m}$. For $T\ge0$ write $T=mT_*+r$ with $0\le r<T_*$; then $\nu\tilde K^T\one\le\nu\tilde K^{mT_*}\one\le2^{-m}\le2\cdot(2^{-1/T_*})^T$.
+\end{proof}
+
+\begin{proposition}[No finite homogeneous implementation]\label{prop:finite}
+Let $0<a\le1/4$. No exact equilibrium of $G(a)$ is generated by a finite homogeneous implementation.
+\end{proposition}
+
+\begin{proof}
+Suppose that an exact equilibrium is generated by a finite homogeneous implementation. Its public signal is a finite Markov chain, so Sections~\ref{sec:live} and~\ref{sec:supports}--\ref{sec:recursion} apply.
+
+\emph{Step 1: the scalar drift.} By Lemma~\ref{lem:supp} and Proposition~\ref{prop:sym}, at every material history $h$ the three odds equal a number $z(h)>0$, and by \eqref{eq:symFR} and Lemma~\ref{lem:stage}
+\begin{equation}\label{eq:drift}
+ \E_\mu\bigl[F(z(h_\tau))\bigm|h\bigr]=R(z(h))=F(z(h))-\Delta(z(h)),
+\end{equation}
+where $h_\tau$ is the next material history. The left side is positive, so $z(h)<2a$.
+
+\emph{Step 2: the odds tend to zero.} Let $h_t$ be a material history and $H_n$ the material histories of Lemma~\ref{lem:mat}(iv). By \eqref{eq:drift} and Lemma~\ref{lem:mat}(iv), $\E_\mu[F(z(H_{n+1}))\mid h_t]=\E_\mu[F(z(H_n))-\Delta(z(H_n))\mid h_t]$, and summing,
+\[
+ \E_\mu\Bigl[\sum_{m<n}\Delta(z(H_m))\Bigm|h_t\Bigr]=F(z(h_t))-\E_\mu[F(z(H_n))\mid h_t]\le F(z(h_t))\le\frac a2 .
+\]
+By monotone convergence $\sum_m\Delta(z(H_m))<\infty$ almost surely. For $0<\eta<2a$ the minimum $\delta_\eta$ of $\Delta$ on $[\eta,2a]$ is positive (Lemma~\ref{lem:FR}(ii)), and at most $\delta_\eta^{-1}\sum_m\Delta(z(H_m))$ indices $m$ have $z(H_m)\ge\eta$. Hence $z(H_m)\to0$ almost surely.
+
+\emph{Step 3: the probability that the game is running decays slowly.} For a path $\omega$ let $\zeta_t(\omega)=z(h_t)$ if $h_t$ is material and $\zeta_t(\omega)=0$ otherwise. Every $h_0$ with $\mu(h_0)>0$ is reached, so by Lemma~\ref{lem:mat}(i) almost every path has only reached histories, and by Lemma~\ref{lem:mat}(ii) and Step~2 (applied, for each of the countably many material histories $h'$, under $\mu(\cdot\mid h')$ from the first material history $h'$ on) $\zeta_t\to0$ almost surely. At a material history all three hazards equal $z/(1+z)$, so $c(h_t)=(1+\zeta_t)^{-3}$ at every date, and
+\[
+ -\frac1T\log\Lam_{0,T}=\frac3T\sum_{t<T}\log(1+\zeta_t)\le\frac3T\sum_{t<T}\zeta_t\to0
+\]
+almost surely, by Ces\`aro's theorem. Fix $\eta>0$. For almost every $\omega$ there is $T_0(\omega)$ with $\Lam_{0,T}(\omega)\ge e^{-\eta T}$ for all $T\ge T_0(\omega)$; choose $T_1$ with $\mu(T_0\le T)\ge1/2$ for $T\ge T_1$. Then the probability that the game is running at date $T$ satisfies
+\begin{equation}\label{eq:slow}
+ \E_\mu[\Lam_{0,T}]\ \ge\ \tfrac12\,e^{-\eta T}\qquad(T\ge T_1).
+\end{equation}
+
+\emph{Step 4: a finite device decays geometrically.} In the notation of Definition~\ref{def:fhi}, let $\mathcal X=\Sigma\times\mathcal M_0\times\mathcal M_1\times\mathcal M_2$, let $\nu$ be the law of $x_0=(\sigma_0,m_{0,0},m_{1,0},m_{2,0})$, that is $\nu(\sigma,m)=\Prob(\sigma_0=\sigma)\prod_i\nu_i(m_i\mid\sigma)$, and let
+\[
+ \tilde K\bigl((\sigma,m),(\sigma',m')\bigr)=\prod_i\bigl(1-\pi_i(m_i,\sigma)\bigr)\;P(\sigma,\sigma')\prod_i\kappa_i(m_i'\mid m_i,\sigma,\sigma').
+\]
+Its row sums are at most one. The probability that the game is running at date $T$ with state $x_T=x'$ is $(\nu\tilde K^T)(x')$, by induction on $T$: the game runs at $T+1$ in state $x''$ if and only if it runs at $T$ in some state $x$, all three players wait at $T$, and the public state and the modes move from $x$ to $x''$. Indeed, the event that the game runs at $T$ with $x_T=x=(\sigma,m)$ is determined by $\sigma_0,\dots,\sigma_T$, by the private draws that decide the actions at the dates before $T$ and by the draws of the modes $m_0,\dots,m_T$ (the initial modes included). Given this event, the players wait at $T$ with probability $\prod_i(1-\pi_i(m_i,\sigma))$ and draw their next modes from $\kappa_i(\cdot\mid m_i,\sigma,\sigma_{T+1})$, with new and independent draws of their own tapes, and $\sigma_{T+1}=\sigma'$ has conditional probability $P(\sigma,\sigma')$, because the tapes are independent of the public chain and $(\sigma_t)$ is a Markov chain. The initial modes depend on the public chain only through $\sigma_0$, so their dependence on $\sigma_0$ enters only through $\nu$. Hence $\E_\mu[\Lam_{0,T}]=\nu\tilde K^T\one$. By Lemma~\ref{lem:fund}, applied at every $h_0$ with $\mu(h_0)>0$, $\E_\mu[\Lam_{0,\infty}]=0$; since $\Lam_{0,T}$ decreases to $\Lam_{0,\infty}$ and is bounded by one, $\nu\tilde K^T\one\to0$, and by Lemma~\ref{lem:geom} it is at most $C\rho^T$ with $\rho<1$. Choosing $\eta>0$ with $e^{-\eta}>\rho$ contradicts \eqref{eq:slow} for large $T$.
+\end{proof}
+
+\subsection{The stationary side}\label{sec:stationary}
+
+\begin{proposition}[Stationary exact equilibrium]\label{prop:stationary}
+Let $a>1/4$. The equation $g(z)=2a$ has a unique positive solution, $z^*=\sqrt{a^2+2a}-(1-a)$, and $0<z^*<2a$. The ordinary profile in which every player quits with probability $z^*/(1+z^*)$ at every date is an exact equilibrium, exact at every date, and the value of every player at every date is $F(z^*)=z^*/(2+z^*)$. For $0<a\le1/4$, $G(a)$ has no stationary exact equilibrium.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:FR}(ii), $g$ increases strictly from $1/2$ to $\infty$ on $[0,\infty)$, so $g(z)=2a>1/2$ has a unique positive solution $z^*$, and $z^*<z^*+1/(z^*+2)=2a$. The equation $g(z)=2a$ reads $z^2+(2-2a)z+(1-4a)=0$, whose larger root is $\sqrt{a^2+2a}-(1-a)$; this root is positive exactly when $a>1/4$, so it is $z^*$. By Lemma~\ref{lem:FR}(ii), $\Delta(z^*)=0$, that is $F(z^*)=R(z^*)$. Lemma~\ref{lem:symcal} with $t_n=n$ and $z_n=z^*$ (so $\sum_nz_n=\infty$) shows that the stationary profile is an exact equilibrium, exact at every date, with $V_i=F(z^*)$ at every date; since $2a=(1+z^*)^2/(2+z^*)$, $F(z^*)=2az^*/(1+z^*)^2=z^*/(2+z^*)$.
+
+Let $0<a\le1/4$ and suppose a stationary profile is an exact equilibrium. By Lemma~\ref{lem:fund} somebody quits with positive probability at some date, hence at every date; by Lemma~\ref{lem:supp} all quit probabilities are below one, so every date is reached, and every date is material. By Proposition~\ref{prop:ordinary} the common odds at the material dates decrease strictly; but they are constant.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(2) and (3)]
+Part (2)(a) is Lemma~\ref{lem:supp} with Proposition~\ref{prop:sym}. Part (2)(b) and the first statement of (2)(c) are Proposition~\ref{prop:ordinary} with Lemmas~\ref{lem:root} and~\ref{lem:rates}. In particular exact equilibria exist for $0<a\le1/4$: by Lemma~\ref{lem:root}, every $z_0\in(0,2a)$ and every choice of dates $t_0<t_1<\cdots$ define a profile of the form in (2)(b). The second statement of (2)(c) is Proposition~\ref{prop:finite}. Part (3) is Proposition~\ref{prop:stationary}.
+\end{proof}
+
+\section{Periodic profiles with small regret}\label{sec:approx}
+
+In this section we prove Theorem~\ref{thm:main}(4). The pair payoffs $r_{ij}$ are arbitrary real numbers.
+
+\begin{proposition}[Three phases]\label{prop:threephase}
+Let $r$ be arbitrary, $\delta\in(0,1)$, and let $(\phi(0),\phi(1),\phi(2))$ be $(0,1,2)$ or $(0,2,1)$. In the ordinary profile of $G(r)$ in which at date $t$ the player $A(t)=\phi(t\bmod3)$ quits with probability $\delta$ and the other two players wait, every date is reached, $J=0$, and the regret at every date is at most $\delta\bigl(2+\max\{0,\max_{i\ne j}r_{ij}\}\bigr)$.
+\end{proposition}
+
+\begin{proof}
+All quit probabilities are below one, so every date is reached, and at most one player quits at a date, so $J=0$. Fix a player $i$ and a date $s$.
+
+\emph{The value.} Every date ends the game with probability $\delta$, by a solo quit of its actor, and player $i$ then receives $M_{i,A(t)}$, with $M_{ii}=0$. The sequence $y_k=M_{i,A(s+k)}$ is periodic with period three and takes each of the values $0,1,-1$ once in a period. Summing over periods,
+\[
+ V_i(s)=\delta\sum_{k\ge0}(1-\delta)^ky_k=\frac{\delta\,\bigl(y_0+(1-\delta)y_1+(1-\delta)^2y_2\bigr)}{1-(1-\delta)^3}.
+\]
+The numerator is $\delta(w_+-w_-)$ for two distinct elements $w_+,w_-$ of $\{1,1-\delta,(1-\delta)^2\}$, so its absolute value is at most $\delta(1-(1-\delta)^2)=\delta^2(2-\delta)$; the denominator is $\delta(3-3\delta+\delta^2)$. Since $3-3\delta+\delta^2-(2-\delta)=(1-\delta)^2\ge0$,
+\[
+ |V_i(s)|\le\frac{\delta(2-\delta)}{3-3\delta+\delta^2}\le\delta .
+\]
+
+\emph{Deviations.} Let $u_1<u_2<\cdots$ be the dates from $s$ on whose actor is an opponent of player $i$. In either cyclic order the actors run through all three players in every period, so the actors of $u_1,u_2,\dots$ alternate between $i+1$ and $i-1$, and $M_{i,A(u_m)}=\sigma(-1)^{m-1}$ for a sign $\sigma\in\{1,-1\}$. If player $i$ waits until a date $T\ge s$ and quits at $T$, then, before $T$, the game ends at $u_m$ with probability $\delta(1-\delta)^{m-1}$ for each $u_m<T$, and player $i$ receives $M_{i,A(u_m)}$; at its own dates nothing happens. Let $n$ be the number of $u_m<T$. At $T$, if $A(T)=i$, player $i$ quits alone and receives $0$; if $A(T)=j\ne i$, it receives $r_{ij}$ with probability $\delta$ and $0$ otherwise. Hence the payoff from $s$ of quitting at $T$ is at most $S_n+(1-\delta)^n\,\delta\max\{0,\max_{j\ne i}r_{ij}\}$, where
+\[
+ S_n=\delta\sum_{m=1}^n(1-\delta)^{m-1}\sigma(-1)^{m-1}=\sigma\delta\,\frac{1-(\delta-1)^n}{2-\delta}.
+\]
+For $n\ge1$, $(\delta-1)^n\ge-(1-\delta)$, so $0<1-(\delta-1)^n\le2-\delta$, and $|S_n|\le\delta$; also $S_0=0$. Never quitting pays $\lim_nS_n=\sigma\delta/(2-\delta)$, because the opponents quit with probability one; its absolute value is at most $\delta$. A plan is a mixture of these, so every plan of player $i$ from $s$ pays at most $\delta+\delta\max\{0,\max_{j\ne i}r_{ij}\}\le\delta+\delta\max\{0,\max_{k\ne l}r_{kl}\}$. With $V_i(s)\ge-\delta$, the regret at $s$ is at most $\delta(2+\max\{0,\max_{k\ne l}r_{kl}\})$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(4)]
+Proposition~\ref{prop:threephase}; letting $\delta\to0$ gives the last statement.
+\end{proof}
+
+The profile of Proposition~\ref{prop:threephase} is an instance of the calendars with one possible quitter per date and no joint quitting of \hyperlink{cite.cowgill2026}{Cowgill} (\hyperlink{cite.cowgill2026}{2026}) and of Theorem~1 of Part~9 (\hyperlink{cite.atashbar2026i}{Atashbar}, \hyperlink{cite.atashbar2026i}{2026g}); here, because the reciprocal sums are zero, the three phases need no subdivision and have equal quit probabilities. That approximate equilibria exist follows from \hyperlink{cite.solan1999}{Solan} (\hyperlink{cite.solan1999}{1999}).
+
+\section{A set with nonempty interior and no exact equilibrium}\label{sec:open}
+
+In this section the game satisfies \textup{(O1)}--\textup{(O5)} of Theorem~\ref{thm:open}, in normalized form. For every player $i$ write
+\[
+ f_i=M_{i,i+1},\quad d_i=-M_{i,i-1},\quad \alpha_{ij}=r_i(\{i,j\})\ (j\ne i),\quad s_i=r_i(I),\quad w_i=r_i(\{i+1,i-1\}),
+\]
+so that $f_i,d_i\in(0.95,1.05)$, $\alpha_{ij}\in(0,0.1)$, $s_i\in[0,0.1)$, $w_i>0.9$ and $N_i<0$. The column sums are $\kappa_j=M_{j-1,j}+M_{j+1,j}=f_{j-1}-d_{j+1}>0$; let $\kappa=\min_j\kappa_j>0$. As in Section~\ref{sec:ray}, $(Mz)_i=f_iz_{i+1}-d_iz_{i-1}$. A player who quits receives at most $0.1$ in every quitting set that contains it, so $Q_i<0.1$ at every history.
+
+\subsection{Supports}
+
+\begin{lemma}[Supports]\label{lem:suppO}
+Let a profile be an exact equilibrium, with or without a public signal. Then $V_i(h)\ge0$ at every reached history $h$, and at every material history all three players are active, with hazards in $(0,1)$. In particular the hypotheses of Lemma~\ref{lem:mat} hold.
+\end{lemma}
+
+\begin{proof}
+\emph{(a)} $Q_i=\alpha_{i,i+1}p_{i+1}(1-p_{i-1})+\alpha_{i,i-1}p_{i-1}(1-p_{i+1})+s_ip_{i+1}p_{i-1}\ge0$, so $V_i\ge0$ at reached histories by Lemma~\ref{lem:opt}.
+
+\emph{(b) No pair histories.} Every pair of players is $\{i,i+1\}$ for exactly one $i$. If exactly $i$ and $i+1$ are active, with hazards $p,q>0$, then $V_i=Q_i=\alpha_{i,i+1}q<0.1\,q$, while the plan ``wait now and quit at the next date'' pays $C_i\ge f_i\,q>0.95\,q$, because $Q_i\ge0$ everywhere. This contradicts Lemma~\ref{lem:opt}.
+
+\emph{(c) No singleton history with a hazard equal to one.} If only $j$ is active and $p_j=1$, the harmed player $i=j+1$ is not active and $V_i=W_i=M_{ij}=-d_i<0$, against (a).
+
+\emph{(d) No full history with a hazard equal to one.} Let all three be active and $p_j=1$; let $i=j-1$ and $k=i-1$. Then $W_i=(1-p_k)f_i+p_kw_i>0.9$ and $Q_i=(1-p_k)\alpha_{ij}+p_ks_i<0.1$. Player $i$ is active, so $V_i=Q_i<W_i$, against Lemma~\ref{lem:opt}.
+
+\emph{(e) No singleton histories.} By (b)--(d) all hazards at reached histories are below one, and $N_i<0$, so Lemma~\ref{lem:mat} applies. Let $h_t$ be a singleton history with active player $j$. The opponents of $j$ have hazard $0$, so $V_j(h_t)=Q_j(h_t)=r_j(\{j\})=0$ and $V_j(h_t)=W_j(h_t)=X_j(h_t)$. By Lemma~\ref{lem:mat}(iii) and (a), $V_j=0$ almost surely at the next material history $h_\tau$. There, if all three players are active, $V_j\ge Q_j\ge\alpha_{j,j+1}p_{j+1}(1-p_{j-1})>0$; if a single player $j'\ne j$ is active, $V_j\ge Q_j=\alpha_{jj'}p_{j'}>0$; pair histories are excluded by (b). Hence $h_\tau$ is a singleton history with active player $j$, almost surely. Applying this to the material histories $H_0=h_t,H_1,\dots$ of Lemma~\ref{lem:mat}(iv), by induction on $n$, almost surely every $H_n$ is a singleton history with active player $j$. Thus, given $h_t$ and that the game is running, at every later date at most player $j$ quits, and by Lemma~\ref{lem:fund} somebody quits with probability one. So the game ends with a solo quit of $j$ with probability one, and $V_{j+1}(h_t)=M_{j+1,j}=-d_{j+1}<0$, against (a).
+\end{proof}
+
+\subsection{The drift of the payoffs of quitting}
+
+\begin{lemma}[Drift]\label{lem:driftO}
+Let a profile be an exact equilibrium, with or without a public signal, and let $h$ be a material history with odds $z_0,z_1,z_2>0$. Let $e_2=z_0z_1+z_0z_2+z_1z_2$. Then
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=1pt,topsep=2pt]
+\item $0.85\,z_{i+1}<1.15\,z_{i-1}$ for every $i$, and $\sum_jz_j^2<\frac{23}{17}\,e_2$;
+\item $\displaystyle\sum_i\bigl(X_i(h)-Q_i(h)\bigr)\le-\kappa\sum_jz_j-\frac{28}{85}\,e_2\le-\kappa\sum_jz_j$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:suppO} and Lemma~\ref{lem:odds},
+\begin{align*}
+ Q_i&=\frac{A_i+s_i\,z_{i+1}z_{i-1}}{D_i},\qquad A_i=\alpha_{i,i+1}z_{i+1}+\alpha_{i,i-1}z_{i-1},\quad D_i=(1+z_{i+1})(1+z_{i-1}),\\
+ X_i&=A_i-(Mz)_i+(s_i-w_i)\,z_{i+1}z_{i-1},
+\end{align*}
+and $X_i=\E_\mu[V_i(h_\tau)\mid h]\ge0$ by Lemma~\ref{lem:mat}(iii) and Lemma~\ref{lem:suppO}(a).
+
+(i) Since $\alpha_{i,i+1}-f_i<0.1-0.95$, $\alpha_{i,i-1}+d_i<0.1+1.05$ and $s_i-w_i<0.1-0.9<0$,
+\[
+ 0\le X_i=(\alpha_{i,i+1}-f_i)z_{i+1}+(\alpha_{i,i-1}+d_i)z_{i-1}+(s_i-w_i)z_{i+1}z_{i-1}<-0.85\,z_{i+1}+1.15\,z_{i-1}.
+\]
+Multiplying $z_{i+1}<\frac{23}{17}z_{i-1}$ by $z_{i+1}$ and summing over $i$ gives $\sum_jz_j^2<\frac{23}{17}\sum_iz_{i+1}z_{i-1}=\frac{23}{17}e_2$.
+
+(ii) Since $s_i\ge0$, $X_i-Q_i\le A_i(1-1/D_i)-(Mz)_i+(s_i-w_i)z_{i+1}z_{i-1}$. Now $1-1/D_i=(z_{i+1}+z_{i-1}+z_{i+1}z_{i-1})/D_i\le z_{i+1}+z_{i-1}$ and $A_i\le0.1\,(z_{i+1}+z_{i-1})$, so $A_i(1-1/D_i)\le0.1\,(z_{i+1}+z_{i-1})^2$. Also $s_i-w_i<-0.8$ and $\sum_i(Mz)_i=\sum_j\kappa_jz_j\ge\kappa\sum_jz_j$. Since $\sum_i(z_{i+1}+z_{i-1})^2=2\sum_jz_j^2+2e_2$,
+\[
+ \sum_i(X_i-Q_i)\le-\kappa\sum_jz_j+0.2\sum_jz_j^2+0.2\,e_2-0.8\,e_2\le-\kappa\sum_jz_j+\Bigl(\frac{23}{85}-\frac{51}{85}\Bigr)e_2,
+\]
+by (i), and $\frac{23}{85}-\frac{51}{85}=-\frac{28}{85}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:open}(1)]
+Suppose a profile is an exact equilibrium. As at the start of Section~\ref{sec:nonpos}, there is a material history $h_t$; let $H_0=h_t,H_1,\dots$ be the material histories of Lemma~\ref{lem:mat}(iv), and let $\Phi(h)=\sum_iQ_i(h)\in[0,0.3)$ and $\varsigma(h)=\sum_jz_j(h)$ at material histories. At a material history $V_i=Q_i$, so by Lemma~\ref{lem:mat}(iii) and Lemma~\ref{lem:driftO}(ii),
+\[
+ \E_\mu\bigl[\Phi(h_\tau)\bigm|h\bigr]=\sum_iX_i(h)\le\Phi(h)-\kappa\,\varsigma(h)
+\]
+at every material history $h$, where $h_\tau$ is the next material history. Since $\sum_iX_i(h)\ge0$, this gives $\varsigma(h)\le\Phi(h)/\kappa<0.3/\kappa$ at every material history, so all expectations below are finite. By Lemma~\ref{lem:mat}(iv) and induction,
+\[
+ 0\le\E_\mu[\Phi(H_n)\mid h_t]\le\Phi(h_t)-\kappa\,\E_\mu\Bigl[\sum_{m<n}\varsigma(H_m)\Bigm|h_t\Bigr],
+\]
+so $\E_\mu[\sum_m\varsigma(H_m)\mid h_t]\le0.3/\kappa$ by monotone convergence, and $\sum_m\varsigma(H_m)<\infty$ almost surely. At a material history $c=\prod_j(1+z_j)^{-1}\ge e^{-\varsigma}$, because $\log(1+z)\le z$, and at idle histories $c=1$. Hence, almost surely, $\Lam_{t,\infty}=\prod_mc(H_m)\ge\exp(-\sum_m\varsigma(H_m))>0$, and $\E_\mu[\Lam_{t,\infty}\mid h_t]>0$, against Lemma~\ref{lem:fund}.
+\end{proof}
+
+The proof does not assume that the public signal or the profile has finitely many states; it uses only that the odds, which are summable along the material histories, leave a positive probability that the game never ends.
+
+\subsection{Periodic profiles}
+
+Let $\varrho_i=d_i/f_i>0$. By (O2), $f_{j-1}>d_{j+1}$ for every $j$; multiplying over $j$ gives $f_0f_1f_2>d_0d_1d_2$, that is $\varrho_0\varrho_1\varrho_2<1$.
+
+\begin{lemma}[Phase hazards]\label{lem:phases}
+The system $u_{i-1}=1+\varrho_i\,u_{i+1}$ $(i=0,1,2)$ has a unique solution, and $u_i>1$ for all $i$. With $h_i=1/u_i\in(0,1)$ it is equivalent to
+\begin{equation}\label{eq:phase}
+ (1-h_{i-1})\,f_i\,h_{i+1}=d_i\,h_{i-1}\qquad(i=0,1,2).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The equations read $u_2=1+\varrho_0u_1$, $u_0=1+\varrho_1u_2$ and $u_1=1+\varrho_2u_0$. Substituting, $u_1=1+\varrho_2+\varrho_2\varrho_1+\varrho_0\varrho_1\varrho_2\,u_1$, so $u_1=(1+\varrho_2+\varrho_1\varrho_2)/(1-\varrho_0\varrho_1\varrho_2)>1$, and then $u_2>1$ and $u_0>1$; the solution is unique. Dividing \eqref{eq:phase} by $f_ih_{i-1}h_{i+1}$ gives $u_{i-1}-1=\varrho_iu_{i+1}$.
+\end{proof}
+
+\begin{proposition}[Subdivided cycle]\label{prop:cycle}
+Let $h_0,h_1,h_2$ be as in Lemma~\ref{lem:phases} and let $L\ge1$. Consider the ordinary profile of period $3L$ in which the dates are grouped into consecutive \emph{phases} of $L$ dates, the actors of the phases follow the order $0,2,1,0,2,1,\dots$, and at the $m$-th date of a phase with actor $j$ player $j$ quits with probability
+\[
+ p_{j,m}=\frac{h_j/L}{1-(m-1)h_j/L}\qquad(m=1,\dots,L),
+\]
+while the other two players wait. Let $\bar p_L=\max_jh_j/(L-(L-1)h_j)$, the largest quit probability of the profile, which satisfies $\bar p_L\le\max_jh_j/(L(1-h_j))$. Then $J=0$, every quit probability is at most $\bar p_L$, and the regret at every date is at most $\bar p_L\max_{i\ne j}\alpha_{ij}$.
+\end{proposition}
+
+\begin{proof}
+\emph{Quit probabilities.} Since $1-p_{j,l}=(1-lh_j/L)/(1-(l-1)h_j/L)$, the probability that the actor of a phase waits during its first $m$ dates is $1-mh_j/L$, and during the whole phase $1-h_j$. The quit probabilities $p_{j,m}$ increase with $m$, so the largest of the phase is $p_{j,L}=h_j/(L-(L-1)h_j)\le h_j/(L(1-h_j))$. At most one player quits at a date, so $J=0$; every date is reached; and every player's opponents quit with probability one, from any date on, since each period contains two phases of its opponents.
+
+\emph{Values.} After the phase of player $i$ comes the phase of $i-1$, which harms player $i$, and then the phase of $i+1$, which favours it. Let $Y_i(i)=Y_i(i-1)=0$ and $Y_i(i+1)=f_ih_{i+1}>0$. By \eqref{eq:phase},
+\[
+ \begin{gathered}
+ Y_i(i)=(1-h_i)\,Y_i(i-1),\qquad Y_i(i-1)=-d_ih_{i-1}+(1-h_{i-1})\,Y_i(i+1),\\
+ Y_i(i+1)=f_ih_{i+1}+(1-h_{i+1})\,Y_i(i),
+ \end{gathered}
+\]
+that is, $Y_i(j)=h_jM_{ij}+(1-h_j)Y_i(j')$ for each actor $j$, where $j'$ is the actor of the phase after that of $j$ (recall $M_{ii}=0$, $M_{i,i-1}=-d_i$, $M_{i,i+1}=f_i$). We show that $Y_i(j)$ is the value of player $i$ at the first date of a phase with actor $j$. Consider the $m$-th date of a phase with actor $j$. Given that the game is running, the actor quits during the remaining dates of the phase with probability
+\[
+ \theta_m=1-\frac{1-h_j}{1-(m-1)h_j/L}=\frac{(L-m+1)h_j/L}{1-(m-1)h_j/L}\in(0,h_j],
+\]
+with $\theta_1=h_j$; the inequality $\theta_m\le h_j$ is equivalent to $(m-1)(1-h_j)\ge0$. Let $v_i(t)=\theta_mM_{ij}+(1-\theta_m)Y_i(j')$ at this date $t$. At the first date of the phase, $\theta_1=h_j$ and $v_i(t)=Y_i(j)$. Since $\theta_m=p_{j,m}+(1-p_{j,m})\theta_{m+1}$, with $\theta_{L+1}=0$, and since $v_i$ at the first date of the next phase is $Y_i(j')$, $v_i$ satisfies $v_i(t)=p_{j,m}M_{ij}+(1-p_{j,m})v_i(t+1)=e_i(t)+c(t)v_i(t+1)$ at every date. By Lemma~\ref{lem:recursion}, $v_i=V_i$. Moreover
+\[
+ V_i(t)=\frac{\theta_m}{h_j}\,Y_i(j)+\Bigl(1-\frac{\theta_m}{h_j}\Bigr)Y_i(j'),
+\]
+because both sides are affine in $\theta_m$ and agree at $\theta_m=h_j$ and at $\theta_m=0$. So every value is a convex combination of $0$ and $f_ih_{i+1}$, hence $V_i\ge0$ everywhere; during the phase of player $i$ itself, $j=i$ and $j'=i-1$, so $V_i=0$.
+
+\emph{Regret.} Fix $i$ and let $\varepsilon_i=\bar p_L\max_{j\ne i}\alpha_{ij}$ and $U(t)=V_i(t)+\varepsilon_i$. We check the conditions of Lemma~\ref{lem:verify}. At a date of an opponent $j$ with quit probability $p\le\bar p_L$: $Q_i(t)=p\,\alpha_{ij}\le\varepsilon_i\le U(t)$, since $V_i\ge0$; and $e^W_i(t)+c_{-i}(t)U(t+1)=pM_{ij}+(1-p)(V_i(t+1)+\varepsilon_i)=V_i(t)+(1-p)\varepsilon_i\le U(t)$. At a date of player $i$'s own phase the opponents wait: $Q_i(t)=0\le U(t)$, and $e^W_i(t)+c_{-i}(t)U(t+1)=V_i(t+1)+\varepsilon_i=\varepsilon_i=U(t)$, because $V_i(t)=0$ and $V_i(t+1)=0$, the next date being in the same phase or the first date of the phase of $i-1$, where $V_i=Y_i(i-1)=0$. By Lemma~\ref{lem:verify}, every plan of player $i$ from $t$ pays at most $V_i(t)+\varepsilon_i$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:open}(2)]
+Given $\delta\in(0,1)$, choose $L$ with $\bar p_L\le\delta$ in Proposition~\ref{prop:cycle}; this is possible because $\bar p_L\le\max_jh_j/(L(1-h_j))\to0$ as $L\to\infty$.
+\end{proof}
+
+\begin{remark}[The centre table]\label{rem:centre}
+At the centre table, $f_i=1.02$ and $d_i=0.98$ for all $i$, so $\varrho_i=49/51$, $u_i=51/2$ and $h_i=2/51$. The quit probabilities of Proposition~\ref{prop:cycle} are $p_{j,m}=2/(51L-2(m-1))$, the largest is $\bar p_L=2/(49L+2)$, and with $\alpha_{ij}=1/20$ the regret at every date is at most $1/[10(49L+2)]$. The probability that the game ends during the $n$-th phase is the same for every $L$, and the quitter is then the actor of that phase, so the law of the quitting set does not depend on $L$. We do not determine the exact regret of these profiles.
+\end{remark}
+
+\subsection{The set of tables}
+
+\begin{proof}[Proof of Theorem~\ref{thm:open}(3)]
+At the centre table the own solo payoffs are zero, so its normalized payoffs equal its raw payoffs. Let a raw table differ from the centre table by at most $0.009$ in each of its $24$ payoffs. A normalized payoff $\rho_i(D)-\rho_i(\{i\})$ is the difference of two raw payoffs of the same player, so it differs from its value at the centre by at most $0.018$. Hence $M_{i,i+1}\in[1.002,1.038]\subset(0.95,1.05)$ and $M_{i,i-1}\in[-0.998,-0.962]\subset(-1.05,-0.95)$, which is (O1); the own pair and triple payoffs lie in $[0.032,0.068]\subset(0,0.1)$, which is (O3); the passive pair payoffs lie in $[0.982,1.018]$, which is (O4); and $N_i\in[-1.018,-0.982]$, which is (O5). The two entries of column $j$ of $M$ are $M_{j-1,j}$, a favourable payoff with centre value $1.02$, and $M_{j+1,j}$, a harmful payoff with centre value $-0.98$; their sum is at least $0.04-0.036=0.004>0$, which is (O2). So the closed cube of radius $0.009$ about the centre table lies in the set, and its interior, a nonempty open set of $\R^{24}$, lies in the interior of the set.
+
+Let $0<a<1/10$ and $0<\varepsilon<0.05$, and change $G(a)$ only by raising every favourable solo-quit payoff $M_{i,i+1}$ from $1$ to $1+\varepsilon$. The resulting table satisfies (O1); its column sums are $\varepsilon>0$, which is (O2); its own pair payoffs are $a\in(0,0.1)$ and its own triple payoffs $0$, which is (O3); its passive pair payoffs are $1$ and its payoff for perpetual continuation is $-1$, which are (O4) and (O5). As $\varepsilon\to0$ these tables tend to $G(a)$, which is therefore in the closure of the set.
+\end{proof}
+
+\section{The programs}\label{sec:code}
+
+The theorems rest on the written proofs. The programs check payoff identities, the constants used in the proofs and finitely many explicit profiles, in exact rational arithmetic: every payoff, probability, value and regret is a fraction or an integer, and every test is an exact comparison. Decimal numbers that the programs print are summaries of exact quantities and are not used in any test. The programs are in the folder \texttt{code} of the repository named in Section~\ref{sec:how}, with their saved outputs; they use only the Python standard library. In the programs the players are numbered $0,1,2$ as here.
+
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt]
+\item \nolinkurl{check_critical_game.py} (about two seconds) builds the payoffs of $G(r)$ and checks the sign convention of the pair payoffs. As polynomial identities in $(a,z_0,z_1,z_2)$ it checks the numerators of \eqref{eq:Qray} and \eqref{eq:Xray}, the formula for $Q_i-Q_j$ of Proposition~\ref{prop:sym}(a) with denominators cleared, the identity \eqref{eq:PX}, $M^{\top}M=3I-\one\one^{\top}$ and the antisymmetry of $M$, the identity $(1+z)^2\Delta(z)=z^2\bigl((1-4a)+(2-2a)z+z^2\bigr)$ behind Lemma~\ref{lem:FR}(ii), and the derivative of $F$. It checks the constants $\varrho=5/3$ and $\gamma(1/4)=49/50$ of Lemma~\ref{lem:stage}, the inequality $(1+\frac{49}{75})^2<3$ of \eqref{eq:expand}, and the margin $(1-b)-(2b+b^2)=3/16$ at $b=1/4$ of Step~9 of Proposition~\ref{prop:negative}. It checks the stationary equilibrium of Proposition~\ref{prop:stationary} at $a=9/20$, $z^*=1/2$ (quit probability $1/3$, value $1/5$, both actions giving the value). It encloses $64$ steps of the recursion of Lemma~\ref{lem:rates} from $z_0=a/2$ at $a=1/10$ and $a=1/4$, by exact bisection on a grid of mesh $2^{-100}$, and checks the leading coefficient $3$ of $z_n-z_{n+1}$ at $z=10^{-8}$ for both values. Finally it computes the exact largest regret over all dates and all stopping rules of the three-phase profile of Proposition~\ref{prop:threephase} in the order $(0,1,2)$, for $\delta=1/100$ and $1/10000$ and three choices of the pair payoffs ($0$; the unequal negative payoffs $-k/24$, $k=1,\dots,6$; and $a=1/4$), and checks that it is at most $(2+\max\{0,\max r_{ij}\})\delta$ and that $J=0$. Two printed quantities (\texttt{784/1875} and the share \texttt{7/19} of joint quitting in the stationary equilibrium) are not used in this paper.
+\item \nolinkurl{check_open_payoff_set.py} (about one second) computes the normalized intervals of the cube of Theorem~\ref{thm:open}(3) and checks that they lie strictly inside the intervals of (O1)--(O5), with smallest column sum $1/250=0.004$, and the constants $23/17$ and $28/85$ of Lemma~\ref{lem:driftO}. At the centre table it builds the profile of Proposition~\ref{prop:cycle} (order $0,2,1$, $h_j=2/51$) for $L=1,8,128$, checks the quit probabilities $2/(51L-2(m-1))$, that the probability of waiting through a phase is $1-2/51$ for every $L$, and the values $0$, $0$ and $1/25$ at the first dates of the phases, and computes the exact largest regret over all dates and all stopping rules, which it checks to be at most $1/[10(49L+2)]$ (Remark~\ref{rem:centre}). Two further printed bounds (\texttt{247/250} and \texttt{-253/250}, with their ratio) are not used in this paper.
+\item \nolinkurl{check_clocks_independently.py} (two to five minutes, depending on the computer) is written separately from the two programs above and uses different methods: it builds the table of $G(r)$ from the words of Definition~\ref{def:G} and computes stage values directly from the quit probabilities. Part~A proves the identities \eqref{eq:Qray}, \eqref{eq:Xray}, the formula for $Q_i-Q_j$, \eqref{eq:proj}, \eqref{eq:PX}, $\|Mv\|^2=3\|v\|^2$, the identity $\sum_ip_iC_i=3p_0p_1p_2$ of Proposition~\ref{prop:neutral} and the pair identities \eqref{eq:pairX}, each by evaluation on a grid with more points per variable than the degree; it also checks \eqref{eq:expand} at grid points. Part~B checks the constants of Lemma~\ref{lem:stage} and the margin of Proposition~\ref{prop:negative}, and tests $z_{i+1}\le\varrho z_{i-1}$ and $z_j\le49/50$ on sampled odds (a test, not a proof). Part~C follows $10^6$ steps of the recursion of Lemma~\ref{lem:rates} for $a=1/10,1/8,1/5,6/25,1/4$ from $z_0=a/2$, with exact enclosures of width about $10^{-62}$; at $n=10^6$ the ratio of $z_n$ to the asymptotic value of Lemma~\ref{lem:rates} lies between $0.996$ and $1.000$ for the five values. Part~D checks the stationary equilibria of Proposition~\ref{prop:stationary} for $z^*=1/10,1/2,1,3,10$. Part~E computes the exact regret of the profiles of Proposition~\ref{prop:threephase} in both orders for $\delta=10^{-2},10^{-4},10^{-6}$ and five choices of the pair payoffs. Part~F checks the hypotheses of Theorem~\ref{thm:open} on $60$ rational tables of the closed cube, ten of them at corners, solves the equations of Lemma~\ref{lem:phases}, and checks for the profiles of Proposition~\ref{prop:cycle} the zero values of the actor, the nonnegative values and the regret bound; it also tests the inequality of Lemma~\ref{lem:driftO}(ii) on sampled odds (a test, not a proof).
+\end{itemize}
+
+Every number that two programs have in common agrees. No program supports the nonexistence statements (Theorem~\ref{thm:main}(1) and Theorem~\ref{thm:open}(1)), Lemmas~\ref{lem:opt}--\ref{lem:mat}, the support and symmetry arguments (Lemmas~\ref{lem:supp} and~\ref{lem:suppO}, Proposition~\ref{prop:sym}), the rates as limits, Proposition~\ref{prop:finite}, or the periodic profiles for all values of the parameters. The asymptotic rates are proved in Lemma~\ref{lem:rates}; the programs only illustrate them at finitely many steps.
+
+\section{What is not claimed}\label{sec:limits}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item Public signals take countably many values. The proofs use only four plans, each defined by changing a player's hazards at the histories that extend one public history, and no selection of near-optimal plans; we expect that they extend to signals with a continuum of values, with conditional expectations given the public history in place of conditional probabilities, but we have not written this out and do not claim it.
+\item All statements concern Nash equilibrium in independent strategies, with exogenous public signals in the nonexistence results. Correlated private recommendations, subgame perfection at all histories and continuous time are not considered.
+\item Theorem~\ref{thm:main}(1) covers the table with all pair payoffs $0$ and the tables with all pair payoffs in $[-1/4,0)$, and by Remark~\ref{rem:sharpb2} in $(-(\sqrt{13}-3)/2,0)$. Tables that mix zero and negative pair payoffs, more negative pair payoffs, and unequal positive pair payoffs are not studied.
+\item Theorem~\ref{thm:main}(2) concerns the ray $r_{ij}=a$ with $0<a\le1/4$. For $1/4<a<1$ we show that all players are active at every material history of an exact equilibrium (Remark~\ref{rem:coactive}) and give the stationary equilibrium, but we do not describe all exact equilibria; for $a\ge1$ only the stationary equilibrium is shown.
+\item Proposition~\ref{prop:finite} excludes finite time-homogeneous devices only. It does not exclude exact equilibria that use a finite signal alphabet with hazards depending on the whole public history, or devices with infinitely many states; the ordinary exact equilibria of Theorem~\ref{thm:main}(2) use a counter of the dates at which somebody may quit. The statement concerns exact play; periodic profiles have arbitrarily small regret (Theorem~\ref{thm:main}(4)).
+\item The rates of Theorem~\ref{thm:main}(2)(b) are asymptotic; the programs illustrate them for finitely many steps and do not prove them.
+\item In Theorem~\ref{thm:open} the constants $0.95$, $1.05$, $0.1$ and $0.9$ are sufficient, not necessary; the set of tables without exact equilibrium is not described exactly, and the cube of radius $0.009$ is one example. The regret bounds of Propositions~\ref{prop:threephase} and~\ref{prop:cycle} and of Remark~\ref{rem:centre} are upper bounds; we do not determine the exact regret.
+\item The existence of approximate equilibria in these games is not new (\hyperlink{cite.solan1999}{Solan}, \hyperlink{cite.solan1999}{1999}); for the tables of Theorem~\ref{thm:main}(1), periodic profiles with arbitrarily small regret at every date also follow from \hyperlink{cite.sv2001}{Solan and Vieille} (\hyperlink{cite.sv2001}{2001}, Theorem~1.2); and calendars with one possible quitter per date and no joint quitting are in \hyperlink{cite.cowgill2026}{Cowgill} (\hyperlink{cite.cowgill2026}{2026}) and Theorem~1 of Part~9; what is specific here is the explicit profiles and their bounds.
+\item Several ingredients come from Part~1 (Lemmas~1 and~2, the equation for the odds, and Step~7 of the proof of its Theorem~1), the models of implementation from Parts~6 and~7, and the phenomenon of an exact equilibrium without a periodic one from Theorem~2 of Part~8, in a nine-player game. The proofs in the notes of E.~Gershuni have not been verified by us, and ours do not depend on them.
+\item The results have not yet been peer reviewed.
+\end{itemize}
+
+\section{How this work was carried out}\label{sec:how}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of two AI systems, Claude Fable~5.2 (Anthropic) and Astra~6.2 (OpenAI), inside his own AI modeling tool, Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the AI systems were used to derive and check the proofs, to write the programs, to run the computations and to draft the text. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.\par}
+
+\textbf{Status of the claims:} Theorems~\ref{thm:main} and~\ref{thm:open} are proved in the text: the tools in Section~\ref{sec:live}; Theorem~\ref{thm:main}(1) in Section~\ref{sec:nonpos}, parts (2) and (3) in Section~\ref{sec:ray}, part (4) in Section~\ref{sec:approx}; and Theorem~\ref{thm:open} in Section~\ref{sec:open}. The proofs contain no computer-assisted step. Payoff identities, the constants of the proofs, finitely many steps of the recursion of Lemma~\ref{lem:rates}, stationary equilibria at finitely many parameters and finitely many periodic profiles are also checked in exact rational arithmetic by programs. Quoted and not proved here: the results of the works discussed in Section~\ref{sec:lit}, among them the statements of the notes of E.~Gershuni, whose proofs we have not verified, and the existence theorems of \hyperlink{cite.solan1999}{Solan} (\hyperlink{cite.solan1999}{1999}) and \hyperlink{cite.sv2001}{Solan and Vieille} (\hyperlink{cite.sv2001}{2001}, Theorem~1.2), which are used only in remarks; the results of the earlier parts of this series that we use are credited where they are used, and their arguments are repeated in the form needed here. There is no conjecture.
+
+\textbf{Limits:} The limits are listed in Section~\ref{sec:limits}. In short: public signals with countably many values and independent strategies only; the nonexistence results cover the neutral and negative slices and an explicit set of tables, not all nearby tables; on the critical ray all exact equilibria are described only for $0<a\le1/4$; the exclusion of finite devices concerns time-homogeneous devices with finitely many states; the regret bounds are upper bounds; several ingredients come from the literature and from earlier parts of the series; and the programs check identities, constants and finitely many cases.
+
+{\sloppy\textbf{Programs and saved outputs:} The programs are written in Python and are at \url{https://github.com/tatashbar/quitting-games-infinite-clocks}, in the folder \texttt{code}. The file \texttt{code/README.md} gives the command of each program, the statement that it supports and the last line that it prints. The saved output of each program is in the folder \texttt{code/outputs}, under the name of the program with the ending \texttt{.txt}. Section~\ref{sec:code} describes what each program checks.\par}
+
+\begin{thebibliography}{99}
+\providecommand{\doi}[1]{doi: \href{https://doi.org/#1}{\nolinkurl{#1}}}
+
+\bibitem{akrs2024}
+G. Ashkenazi-Golan, I. Krasikov, C. Rainer, and E. Solan.
+\newblock Absorption paths and equilibria in quitting games.
+\newblock \emph{Mathematical Programming}, 203\penalty0 (1--2):\penalty0
+  735--762, 2024. arXiv:2012.04369.
+\newblock \doi{10.1007/s10107-022-01807-6}.
+
+\bibitem{atashbar2026a}
+T. Atashbar.
+\newblock A finite certificate for exact-equilibrium nonexistence in cyclic
+  quitting games.
+\newblock Part~1 of this series, 2026a.
+\newblock \url{https://github.com/tatashbar/quitting-games-nonexistence-certificate}.
+\newblock \doi{10.5281/zenodo.25037246}.
+
+\bibitem{atashbar2026b}
+T. Atashbar.
+\newblock Logarithmic-period approximation in tournament quitting games.
+\newblock Part~2 of this series, 2026b.
+\newblock \url{https://github.com/tatashbar/tournament-quitting-games-logarithmic-period}.
+\newblock \doi{10.5281/zenodo.25039623}.
+
+\bibitem{atashbar2026e}
+T. Atashbar.
+\newblock Exact nonexistence and logarithmic periods in forked quitting games.
+\newblock Part~5 of this series, 2026c.
+\newblock \url{https://github.com/tatashbar/quitting-games-forked-nonexistence}.
+\newblock \doi{10.5281/zenodo.25072200}.
+
+\bibitem{atashbar2026f}
+T. Atashbar.
+\newblock Public-state complexity of targeted equilibria in quitting games.
+\newblock Part~6 of this series, 2026d.
+\newblock \url{https://github.com/tatashbar/quitting-games-public-state-complexity}.
+\newblock \doi{10.5281/zenodo.25077892}.
+
+\bibitem{atashbar2026g}
+T. Atashbar.
+\newblock Private memory tradeoffs in quitting games.
+\newblock Part~7 of this series, 2026e.
+\newblock \url{https://github.com/tatashbar/quitting-games-private-memory}.
+\newblock \doi{10.5281/zenodo.25078036}.
+
+\bibitem{atashbar2026h}
+T. Atashbar.
+\newblock The rank boundary for periodic equilibrium in quitting games.
+\newblock Part~8 of this series, 2026f.
+\newblock \url{https://github.com/tatashbar/quitting-games-rank-boundary}.
+\newblock \doi{10.5281/zenodo.25080276}.
+
+\bibitem{atashbar2026i}
+T. Atashbar.
+\newblock Joint quitting in approximate equilibria of quitting games.
+\newblock Part~9 of this series, 2026g.
+\newblock \url{https://github.com/tatashbar/quitting-games-joint-quitting}.
+\newblock \doi{10.5281/zenodo.25080673}.
+
+\bibitem{cowgill2026}
+B. Cowgill.
+\newblock Uniform {Nash} payoff in quitting games with planar singleton rewards.
+\newblock Note with Lean formalization, GitHub repository
+  bocowgill/planar-quitting-games, file PROOF.md at commit 08c9bed, 27 November
+  2026.
+\newblock \url{https://github.com/bocowgill/planar-quitting-games}.
+
+\bibitem{ftv1997}
+J. Flesch, F. Thuijsman, and O.~J. Vrieze.
+\newblock Cyclic {Markov} equilibria in stochastic games.
+\newblock \emph{International Journal of Game Theory}, 26\penalty0
+  (3):\penalty0 303--314, 1997.
+\newblock \doi{10.1007/BF01263273}.
+
+\bibitem{gershuni2026cycle}
+E. Gershuni.
+\newblock Lean file in the GitHub repository elazarg/UniformEquilibrium,
+  \nolinkurl{UniformEquilibrium/Quitting/Cycles/PerturbedCyclicWeightNoExactCycle.lean},
+  first commit 61e9373 (14 August 2026), latest commit 80733b2, 16 August
+  2026a.
+\newblock \url{https://github.com/elazarg/UniformEquilibrium}.
+
+\bibitem{gershuni2026open}
+E. Gershuni.
+\newblock Notes in the GitHub repository elazarg/UniformEquilibrium, folder
+  \nolinkurl{math/exports}, among them
+  \nolinkurl{ALL_FOUR_FIRST_QUITTERS_AND_UNBOUNDED_JOINT_DATES.md} at commit
+  cead5ed, with further notes at commits de17988 (17 November 2026), 12fda96,
+  b414fa1 and 9437db5, 17--18 November 2026b.
+\newblock \url{https://github.com/elazarg/UniformEquilibrium}.
+
+\bibitem{gershuni2026ivt}
+E. Gershuni.
+\newblock Lean file in the GitHub repository elazarg/UniformEquilibrium,
+  \nolinkurl{Research/Quitting/CyclicSymmetricStationaryGapIVT.lean}, latest
+  commit 22f6ed1, 22 September 2026c.
+\newblock \url{https://github.com/elazarg/UniformEquilibrium}.
+
+\bibitem{gershuni2026rps}
+E. Gershuni.
+\newblock Note in the GitHub repository elazarg/UniformEquilibrium, file
+  \nolinkurl{math/notes/CODEX_SPINOZA__GROWING_PERIOD_HAZARD_CLOCK_AND_REPLICATOR_BOUNDARY.md}
+  at commit 61bf457, 2 October 2026d.
+\newblock \url{https://github.com/elazarg/UniformEquilibrium}.
+
+\bibitem{neuts1981}
+M.~F. Neuts.
+\newblock \emph{Matrix-Geometric Solutions in Stochastic Models: An Algorithmic
+  Approach}.
+\newblock Johns Hopkins University Press, Baltimore, 1981.
+
+\bibitem{sst2026}
+R.~S. Simon, E. Solan, and G. Tomkowicz.
+\newblock Multiplayer stopping games with a conditionally atomless filtration.
+\newblock arXiv:2611.07184, 2026.
+
+\bibitem{solan1999}
+E. Solan.
+\newblock Three-player absorbing games.
+\newblock \emph{Mathematics of Operations Research}, 24\penalty0 (3):\penalty0
+  669--698, 1999.
+\newblock \doi{10.1287/moor.24.3.669}.
+
+\bibitem{solan2001}
+E. Solan.
+\newblock The dynamics of the {Nash} correspondence and $n$-player stochastic
+  games.
+\newblock \emph{International Game Theory Review}, 3\penalty0 (4):\penalty0
+  291--299, 2001.
+\newblock \doi{10.1142/S0219198901000488}.
+
+\bibitem{ss2020}
+E. Solan and O.~N. Solan.
+\newblock Quitting games and linear complementarity problems.
+\newblock \emph{Mathematics of Operations Research}, 45\penalty0 (2):\penalty0
+  434--454, 2020.
+\newblock \doi{10.1287/moor.2019.0996}.
+
+\bibitem{sv2001}
+E. Solan and N. Vieille.
+\newblock Quitting games.
+\newblock \emph{Mathematics of Operations Research}, 26\penalty0 (2):\penalty0
+  265--285, 2001.
+\newblock \doi{10.1287/moor.26.2.265.10549}.
+
+\bibitem{solanvohra2001}
+E. Solan and R.~V. Vohra.
+\newblock Correlated equilibrium in quitting games.
+\newblock \emph{Mathematics of Operations Research}, 26\penalty0 (3):\penalty0
+  601--610, 2001.
+\newblock \doi{10.1287/moor.26.3.601.10579}.
+
+\end{thebibliography}
+
+\end{document}
